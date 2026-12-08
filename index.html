@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Alexandrov — Engineering</title>
+<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering student. Visitors rotate and explode a live 3D model of a flywheel pulley, browse CAD, rocketry, electronics and fabrication projects in tilting cards that open into photo galleries, and step through design iterations. Styled like an engineering drawing sheet with title blocks and dimension lines; similar to a designer or engineer portfolio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, a little playful — a builder showing his work.
+   IDEA: an engineering drawing sheet: border zones, title blocks, dimension lines, revision tables.
+   PICTURE: a live 3D model of his TSA flywheel pulley that explodes into parts as you scroll.
+   COLOUR and TYPE: drafting white / blueprint night, ink, CAD steel blue, safety-orange accent; Geist throughout, tight headings.
+   LAYOUT: full-width sheet bands, project index as tilting plates, detail sheets in a dialog. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08131f);--panel:light-dark(#f3f6fa,#0e1d2d);--ink:light-dark(#0f1720,#e7eef6);--mute:light-dark(#566273,#93a3b8);--line:light-dark(#d5dde7,#1f3349);--blue:light-dark(#1f5fae,#6aa6ff);--acc:light-dark(#f25418,#ff7a45);--steel:light-dark(#7ea3c9,#4e7aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.025em}
+button,input{font:inherit;color:inherit}
+h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.02em}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lbl{font-weight:500;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--ink);border-radius:8px;transition:transform .15s,background .15s;background:none;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.mark{font-weight:700;letter-spacing:-.02em;font-size:18px;text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.mark i{width:30px;height:30px;background:var(--ink);color:var(--bg);border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;letter-spacing:-.02em}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 10px;font-weight:600;font-size:15px;border-radius:4px}
+nav .links a:hover{background:var(--panel)}
+nav .li{background:var(--blue);color:#fff!important;margin-left:6px;padding-inline:14px!important}
+@media(max-width:700px){nav .links a:not(.li){display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="mark" href="#top"><i>AA</i>Alex Alexandrov</a>
+  <div class="links"><a href="#work">Work</a><a href="#process">Process</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><a class="li" href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;border-bottom:1px solid var(--line);background:
+ linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;background-color:var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 45%,transparent 0,var(--bg) 72%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(86vh,820px)}
+.hero h1{font-size:clamp(46px,6.2vw,88px);letter-spacing:-.045em;line-height:.98}
+.hero h1 span{display:block}
+.hero p.lede{font-size:20px;line-height:1.55;max-width:30em;margin:22px 0 26px;color:var(--mute)}
+.hero p.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.stage{position:relative;aspect-ratio:5/4;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(15,40,80,.35)}
+.stage canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% - 44px);cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.stage .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;padding:20px}
+.stage.nogl .fb{display:block}
+.ld{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:var(--mute);font-size:14px}
+.tb{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;border-top:1px solid var(--line);background:var(--panel);font-size:13px}
+.tb div{display:flex;align-items:center;gap:6px;padding:0 14px;border-right:1px solid var(--line);white-space:nowrap}.tb div:last-child{border-right:0;margin-left:auto}.tb span{color:var(--mute)}
+.ctrl{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.ctrl button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;border-radius:8px;cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.parts button{min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:14px;border-radius:20px;cursor:pointer}
+.parts button:hover,.parts button:focus-visible{border-color:var(--acc);color:var(--acc)}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:10px}.stage{max-height:none}}
+@media(max-width:600px){.tb .hm{display:none}.tb div{padding:0 10px}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <div class="lbl">Mechanical engineering · Caltech, Class of 2030</div>
+    <h1 style="margin-top:12px">Alex <span>Alexandrov</span></h1>
+    <p class="lede">I design parts, then I go <b>make them</b>: sheet-metal brackets for a self-landing rocket lander, a welded electric-race-car chassis, puzzle boxes, cast epoxy products and the CAD that took <b>three TSA national placements</b>.</p>
+    <div class="cta"><a class="btn pri" href="#work">See the work ↓</a><a class="btn" href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+  <div>
+    <div class="stage" id="stage">
+            <canvas id="gl" aria-label="Interactive 3D model of a rail-mounted flywheel pulley. Drag to rotate."></canvas>
+      <div class="ld" id="ld">Loading model…</div>
+      <img class="fb" src="img/cad-exploded.jpg" alt="Exploded view drawing of the flywheel pulley assembly">
+      <div class="ctrl"><button id="exBtn" aria-pressed="false">Explode</button><button id="spBtn" aria-pressed="true">Spin</button></div>
+      <div class="tb"><div><span>Part</span>Flywheel pulley assembly</div><div class="hm"><span>Award</span>TSA Nationals 2026, 3rd</div><div><span>CAD</span>Onshape</div></div>
+    </div>
+    <div class="parts" id="parts" aria-label="Highlight a part"></div>
+    <div class="hint">My actual Onshape assembly. Drag to rotate, scroll or press Explode to take it apart, and hover a part name to find it.</div>
+  </div>
+</div></header>
+
+<style>
+.stats{background:light-dark(#0f1720,#102236);color:#f2f6fa;padding:0 max(5vw,16px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.stats div{padding:28px 22px;border-left:1px solid rgba(255,255,255,.14)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.stats span{font-size:14px;opacity:.72;line-height:1.4;display:block}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding-left:0}.stats div:last-child{grid-column:span 2}}
+</style>
+<section class="stats" aria-label="Highlights"><div class="wrap">
+  <div><b data-n="3">3</b><span>TSA national placements</span></div>
+  <div><b data-n="27">27</b><span>laser-cut parts designed for PARSEC</span></div>
+  <div><b data-n="41.6" data-d="1">41.6</b><span>g design load the brackets pass</span></div>
+  <div><b data-n="34">34</b><span>CAD revisions on one product</span></div>
+  <div><b>2025</b><span>Certified Onshape Associate</span></div>
+</div></section>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:34em;color:var(--mute);margin:10px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:42px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:14px;border-radius:30px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1200px}
+.card{position:relative;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0;cursor:pointer;font:inherit;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,32,.06);transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s,opacity .6s;display:flex;flex-direction:column}
+.card:hover{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 22px 40px -22px color-mix(in srgb,var(--blue) 55%,transparent)}
+.card .im{aspect-ratio:4/3;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card .bd{padding:18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .meta{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mute)}.card .meta span:last-child{color:var(--blue);font-weight:600}
+.badge{position:absolute;top:12px;left:12px;z-index:1;background:var(--acc);color:#fff;font-weight:600;font-size:12px;padding:4px 10px;border-radius:20px}
+.card.hide{display:none}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="head rv">
+    <div><div class="lbl">Project index</div><h2>Six builds, start to finish</h2><p>Each one opens into its full sheet: photos, drawings, the problems I hit and how I fixed them.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.proc{background:var(--panel);border-block:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.pc{background:var(--bg);border:1px solid var(--line);padding:clamp(20px,3vw,32px);border-radius:14px}
+.pc h3{font-size:26px;margin:6px 0 14px}
+.pc>p{color:var(--mute);margin:0 0 18px;font-size:16px}
+.bar{margin:14px 0}
+.bar .t{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:28px}
+.bar .t span:last-child{white-space:nowrap}
+.trk{position:relative;height:28px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.fill{height:100%;border-radius:5px;background:var(--blue);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.fill.bad{background:var(--acc)}
+.req{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.req::after{content:"Required 41.6 g";position:absolute;top:-20px;right:4px;font-size:12px;white-space:nowrap;font-weight:600}
+.tog{display:flex;gap:6px;margin-top:16px}
+.tog button{flex:1;min-height:44px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:600;font-size:14px;border-radius:8px;cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.verdict{margin-top:14px;font-weight:700;font-size:18px}
+.iter,.lfig{position:relative;aspect-ratio:16/10;border:1px solid var(--line);background:var(--panel);overflow:hidden;border-radius:10px;margin-bottom:16px}
+.lfig img{width:100%;height:100%;object-fit:cover}
+.iter img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .4s}
+.iter img.on{opacity:1}
+.iter .tag{position:absolute;left:10px;bottom:10px;background:var(--acc);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;border-radius:20px}
+input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--acc);height:28px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.inote{margin:14px 0 0;font-size:16px;min-height:3.2em}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="band proc" id="process"><div class="wrap">
+  <div class="head rv"><div><div class="lbl">How I work</div><h2>Test it, find the weak spot, fix it</h2><p>Two moments from the projects below where the first version wasn't good enough.</p></div></div>
+  <div class="pgrid">
+    <div class="pc rv">
+      <div class="lbl">PARSEC Rocketry · COPV bracket load check</div>
+      <h3>The first rib design held 6.5 g. It needed 41.6 g.</h3>
+      <div class="lfig"><img src="img/parsec-bracket.jpg" alt="Bottom cone bracket with ribs" loading="lazy"></div>
+      <p>I checked the brackets against NASA's mass acceleration curve for a ~9 kg loaded helium tank. Version one failed badly, so I redesigned the ribs.</p>
+      <div class="bar"><div class="t"><span id="vName">Version 1 ribs</span><span id="vVal">≈6.5 g capacity</span></div><div class="trk"><div class="fill bad" id="vFill" style="width:0"></div><div class="req" id="req"></div></div></div>
+      <div class="tog" role="group" aria-label="Choose design version"><button id="v1" aria-pressed="true">Version 1</button><button id="v2" aria-pressed="false">Redesigned ribs</button></div>
+      <div class="verdict" id="verdict">Fails: about one sixth of the required load.</div>
+    </div>
+    <div class="pc rv">
+      <div class="lbl">Bedside charging stand · prototype history</div>
+      <h3>34 CAD revisions, 13 prints, one mold</h3>
+      <div class="iter" id="iter"></div>
+      <p>A clip-on bedside stand, from a rough first PLA print to a reusable silicone mold.</p>
+      <label class="lbl" for="itr" style="display:block">Drag through the iterations</label>
+      <input type="range" id="itr" min="0" max="6" value="0" step="1">
+      <div class="ticks"><span>Design 1</span><span>5</span><span>6</span><span>12</span><span>13</span><span>Mold</span><span>Final</span></div>
+      <p class="inote" id="inote"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sk>div{padding:26px 24px;border-left:1px solid var(--line)}
+.sk>div:first-child{border-left:0}
+.sk h3{font-size:20px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.sk h3 svg{width:26px;height:26px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.8}
+.sk ul{margin:0;padding:0;list-style:none}
+.sk li{padding:7px 0;border-top:1px dashed var(--line);font-size:15px}
+.sk li:first-child{border-top:0}
+.sk li b{font-weight:600}
+@media(max-width:960px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sk>div:nth-child(3){border-left:0}.sk>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:560px){.sk{grid-template-columns:1fr}.sk>div{border-left:0!important;border-top:1px solid var(--line)}.sk>div:first-child{border-top:0}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <div class="head rv"><div><div class="lbl">Toolbox</div><h2>What I bring to a team</h2><p>Everything listed here shows up in at least one project on this page.</p></div></div>
+  <div class="sk rv">
+    <div><h3><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>CAD &amp; drawings</h3><ul><li><b>Onshape</b> — Certified Associate</li><li><b>SolidWorks</b> — team CAD for PARSEC</li><li>Assemblies, exploded views, drawing sheets</li><li>Timed modeling under competition rules</li></ul></div>
+    <div><h3><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>Analysis</h3><ul><li>Load cases from a NASA mass acceleration curve</li><li>Flight safety factors (1.25 yield, 1.4 ultimate)</li><li>FEA-driven chassis iteration</li><li>Steering geometry &amp; Ackermann</li></ul></div>
+    <div><h3><svg viewBox="0 0 24 24"><path d="M14 4l6 6-10 10H4v-6z"/><path d="M12 6l6 6"/></svg>Fabrication</h3><ul><li>Sheet-metal flat patterns, DXF/STEP for laser cut</li><li>Press-brake bends, rolled &amp; riveted seams</li><li>Frame welding</li><li>3D printing, laser-cut MDF, heat-set inserts</li><li>Silicone molds &amp; multi-color epoxy casting</li></ul></div>
+    <div><h3><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>Electronics</h3><ul><li>Arduino Mega control systems</li><li>I2C buses for LCD &amp; OLED displays</li><li>Custom 4×4 button matrix keypad</li><li>Daisy-chained LED matrices, servos</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:start}
+.ab p{font-size:18px;margin:0 0 16px;max-width:36em}
+.tl{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.tl .hd{display:grid;grid-template-columns:3.6em 1fr 4.4em;font-size:13px;font-weight:600;color:var(--mute);background:var(--panel)}
+.tl .r{display:grid;grid-template-columns:3.6em 1fr 4.4em;border-top:1px solid var(--line)}
+.tl .hd div,.tl .r div{padding:10px 12px}
+.tl .r div:first-child{font-weight:600;color:var(--blue);border-right:1px solid var(--line);text-align:center}.tl .hd div:first-child{text-align:center}.tl .r div:last-child,.tl .hd div:last-child{color:var(--mute);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.tl .r small{display:block;color:var(--mute);font-size:13px}
+.also{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.also span{border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:14px;background:var(--bg)}
+@media(max-width:860px){.ab{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about" style="background:var(--panel);border-top:1px solid var(--line)"><div class="wrap ab">
+  <div class="rv">
+    <div class="lbl">About</div>
+    <h2 style="margin:10px 0 22px">Engineer by way of the garage and the shop floor</h2>
+    <p>I'm a first-year at Caltech planning to study mechanical engineering, originally from the Atlanta area. I learn best by building: model it, break it on paper, fix it, then cut, print, weld or pour the real thing.</p>
+    <p>On campus I design structural hardware for PARSEC Rocketry's Icarus lander. Before Caltech I led the structural team on my high school's Electrathon car, competed at TSA Nationals in CAD and manufacturing, and started two small businesses: DNA1575, an SAT tutoring company I co-founded, and a freelance web design studio for local businesses.</p>
+    <div class="lbl" style="margin-top:22px">Outside the shop</div>
+    <div class="also"><span>Audi A3 performance build</span><span>Water polo</span><span>Skiing</span><span>DJing</span><span>Hiking</span></div>
+  </div>
+  <div class="rv"><div class="lbl" style="margin-bottom:12px">Revision history</div><div class="tl">
+    <div class="hd"><div>Rev.</div><div>Description</div><div>Date</div></div>
+    <div class="r"><div>F</div><div>Caltech, Class of 2030<small>Mechanical engineering (planned) · PARSEC Rocketry</small></div><div>2026</div></div>
+    <div class="r"><div>E</div><div>TSA Nationals, 3rd place in CAD<small>Rail-mounted flywheel pulley, modeled in 3 hours</small></div><div>2026</div></div>
+    <div class="r"><div>D</div><div>TSA Nationals, 3rd place in Manufacturing Prototype<small>Nuclear reactor puzzle box</small></div><div></div></div>
+    <div class="r"><div>C</div><div>TSA Nationals, 7th place in CAD<small>Workbench grip</small></div><div>2025</div></div>
+    <div class="r"><div>B</div><div>Certified Onshape Associate</div><div>2025</div></div>
+    <div class="r"><div>A</div><div>Structural team lead, Chamblee Electrathon<small>High school · AP Capstone</small></div><div></div></div>
+  </div></div>
+</div></section>
+
+<style>
+.ct{background:var(--blue);color:#fff}
+.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.ct h2{font-size:clamp(40px,6vw,72px)}
+.ct p{font-size:19px;opacity:.9;max-width:32em;margin:16px 0 0}
+.ct .btns{display:flex;flex-direction:column;gap:10px;min-width:min(360px,100%)}.ct #cpS{font-weight:400;opacity:.85}
+.ct .btn{border-color:rgba(255,255,255,.55);color:#fff;justify-content:space-between}.ct .btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.ct .btn.pri{background:#fff;color:var(--blue)}
+.ct .em{font-size:15px;opacity:.85;margin-top:4px}
+footer{padding:24px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:760px){.ct .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+  <div><div class="lbl" style="color:#fff;opacity:.8">Contact</div><h2 style="margin-top:10px">Let's build something.</h2><p>Open to summer 2027 internships, research and team projects in mechanical design, structures and manufacturing.</p></div>
+  <div class="btns">
+    <a class="btn pri" href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399" target="_blank" rel="noopener">Connect on LinkedIn <span>↗</span></a>
+    <button class="btn" id="copyEm" type="button">Copy email <span id="cpS">aalexand@caltech.edu</span></button>
+    <a class="btn" href="mailto:aalexand@caltech.edu">Send an email <span>→</span></a>
+  </div>
+</div></section>
+<footer><span>© 2026 Alex Alexandrov</span><span>Sheet 1 of 1 · Scale 1:1 · All dimensions in mm unless noted</span></footer>
+
+<style>
+dialog{border:1px solid var(--line);padding:0;width:min(1100px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);border-radius:16px}
+dialog::backdrop{background:rgba(5,12,20,.72);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:perspective(900px) rotateX(8deg) translateY(30px)}}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dh h3{font-size:clamp(26px,3.4vw,38px)}
+.x{min-width:44px;min-height:44px;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer;border-radius:10px}
+.db{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.gal{position:relative;border-right:1px solid var(--line);background:var(--panel)}
+.sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.sc figure{flex:0 0 100%;margin:0;scroll-snap-align:start;aspect-ratio:4/3;display:flex;flex-direction:column}
+.sc img{flex:1;width:100%;min-height:0;object-fit:contain;background:#fff}
+.sc figcaption{padding:8px 14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.gnav{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.gnav button{min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer;border-radius:10px}
+.info{padding:22px 24px}
+.info p{margin:0 0 14px}
+.info h4{margin:18px 0 6px;font-size:15px}
+.info ul{margin:0;padding-left:18px}.info li{margin:5px 0;font-size:15px}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0 8px}
+.spec div{padding:9px 11px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.spec div:nth-child(-n+2){border-top:0}.spec div:nth-child(odd){border-left:0}
+.spec b{display:block;font-size:18px}.spec span{font-size:12px;color:var(--mute)}
+.lnks{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:820px){.db{grid-template-columns:1fr}.gal{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<dialog id="dlg" aria-labelledby="dT">
+  <div class="dh"><div><div class="lbl" id="dK"></div><h3 id="dT"></h3></div><button class="x" id="dX" aria-label="Close">×</button></div>
+  <div class="db">
+    <div class="gal"><div class="sc" id="sc" tabindex="0" aria-label="Project photos"></div><div class="gnav"><button id="gp" aria-label="Previous photo">←</button><span class="lbl" id="gc"></span><button id="gn" aria-label="Next photo">→</button></div></div>
+    <div class="info" id="info"></div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=[
+{id:'parsec',t:'COPV Tank Brackets',k:'PARSEC Rocketry · Caltech',tags:['CAD','Structures','Fabrication'],badge:'Flight hardware',img:'parsec-mounted',tool:'SolidWorks',yr:'2026',
+ s:'Mounting brackets for the three helium COPV tanks on Icarus, a self-landing rocket lander.',
+ spec:[['27','laser-cut parts'],['0.040 in','5052-H32 aluminum'],['41.6 g','design load'],['1.25 / 1.4','yield / ultimate FoS']],
+ sec:[['The design',['Bottom cone cradles each tank and bolts under the frame ring with four M5 bolts through existing holes','Top saddle holds the upper end with a stainless hose clamp over a silicone liner','Tanks centered on the hex sides and lowered 111.3 mm, patterned 3× around the lander']],
+ ['Load check',['Checked against NASA\'s mass acceleration curve: 41.6 g on a ~9 kg loaded tank','The first version held only ~6.5 g, so I redesigned the ribs','New ribs pass with flight safety factors; next step is a static proof test']],
+ ['Built to be made',['Every part unrolled into DXF and STEP flat patterns for SendCutSend','Cone is laser cut, hand-rolled and riveted at a lap seam; ribs and lip are press-brake formed','Flats package includes a bend table, hole callouts and hardware list']]],
+ g:[['parsec-mounted','Brackets mounted on the lander frame'],['parsec-lander','Full lander with the three COPVs'],['parsec-bracket','Bottom cone bracket with ribs'],['parsec-flat','CBB-1 cone flat pattern for laser cutting']]},
+{id:'puzzle',t:'Reactor Puzzle Box',k:'TSA Nationals · Manufacturing Prototype',tags:['Electronics','Fabrication'],badge:'3rd place',img:'puzzle-front',tool:'Arduino Mega',yr:'TSA',
+ s:'A nuclear-reactor-themed escape room box: three puzzles and a code unlock a servo-driven drawer.',
+ spec:[['3','randomized puzzles'],['16','button custom keypad'],['4 × 8×8','LED matrix display'],['M6','screws into heat-set inserts']],
+ sec:[['The puzzles',['Puzzle 1: two potentiometer knobs with instructions on the main OLED','Puzzle 2: four switches each toggle two random LEDs; turn all four on','Puzzle 3: a three-level memory game with a new sequence every start; one mistake restarts it']],
+ ['Inside',['Everything runs on an Arduino Mega; LCDs and OLEDs use I2C backpacks on separate buses to save pins','Standard keypads didn\'t fit and felt mushy, so we built one from 16 real buttons on four row and four column rails','A thin 3D-printed skin hides the rear LED matrix until it lights up']]],
+ links:[['Full TSA project portfolio','https://drive.google.com/file/d/1WoBXrLlfy5RJhbhYHizdCkVAsVTnCfg_/view?usp=sharing'],['Watch the demo video','https://docs.google.com/file/d/1gKvKoOeVQXc4OWMoQpon92vsBHNwE9fi/preview']],
+ g:[['puzzle-front','Front: drawer, knobs, OLED and keypad'],['puzzle-left','Puzzle 2, left side'],['puzzle-right','Puzzle 3, right side'],['puzzle-matrix','Rear LED dot matrix'],['puzzle-wiring','Internals during assembly'],['puzzle-keypad','The custom keypad board']]},
+{id:'electrathon',t:'Electrathon Chassis & Steering',k:'Chamblee Electrathon · Structural team lead',tags:['CAD','Structures','Fabrication'],badge:'Team lead',img:'ev-frame2',tool:'Onshape + FEA',yr:'HS',
+ s:'Testing and refining our race car chassis, then using FEA data to design the next one, and fixing a steering geometry problem.',
+ spec:[['140°','bent lever arms'],['FEA','driven redesign'],['Welded','frame by hand'],['Ackermann','added to steering']],
+ sec:[['Chassis',['Ran FEA simulations on a new chassis concept, using test data from the current car','Revised the design from the results and welded the frame']],
+ ['Steering fix',['Our lever arms hit a frame crossmember, limiting max turn angle','Bending the arms at 140° increased steering angle and added Ackermann from their movement path','Sharp response at full lock and straight ahead, with a soft middle range for predictable turns on our tracks']]],
+ g:[['ev-frame2','Frame in the shop'],['ev-frame1','Welded frame'],['ev-fea','FEA on the new chassis idea'],['ev-new','New chassis concept'],['ev-current','Current chassis'],['ev-steer-sheet','Annotated steering adjustment sheet'],['ev-steer-angle','Steering angle model']]},
+{id:'flywheel',t:'Rail-Mounted Flywheel Pulley',k:'TSA Nationals 2026 · CAD',tags:['CAD'],badge:'3rd place',img:'cad-exploded',tool:'Onshape',yr:'2026',
+ s:'A fully functional rail-mounted flywheel pulley with a rotating shaft base, modeled and drawn in a three-hour window.',
+ spec:[['3 hr','models + drawings'],['8','parts'],['6','spoke pulley wheel'],['O-ring','anti-wobble groove']],
+ sec:[['Assembly',['Rail slider, spindle support shaft, inner spindle, outer shaft, flywheel, pulley, set screw and locking tab','Pulley mounts to the outer shaft on a square section, held with a set screw']],
+ ['Details',['Pulley is a revolve with a recessed lip to reduce slip-off','Rail slider offsets its attachment point for weight distribution','Lip and O-ring groove at the support shaft reduce wobble']]],
+ g:[['cad-exploded','Exploded view'],['cad-fourview','Four-view assembly drawing'],['cad-pulley','Pulley wheel drawing'],['cad-rail','Rail slider drawing']]},
+{id:'grip',t:'Workbench Grip',k:'TSA Nationals 2025 · CAD',tags:['CAD'],badge:'7th place',img:'grip-assy',tool:'Onshape',yr:'2025',
+ s:'A heavy-duty workbench clamp with a stop pin and knurled grip, built to take hammer impacts.',
+ spec:[['M24 × 1.5','threads'],['12 TPI','diamond knurl knob'],['40 TPI','knurled pin'],['0.4 in','reinforcing rib']],
+ sec:[['Parts',['Base plate mounts with four recessed bolts, plus holes for a lock pin','Clamp arm reinforced with an angled 0.4 in rib that clears the knob','Clamp bolt: fine threads for precise adjustment, reinforced head against torsion, swivel tip that seats on any object','Ball knob with removable end caps: long enough for leverage, short enough to store']]],
+ g:[['grip-assy','Full assembly sheet'],['grip-base','Base plate'],['grip-arm','Clamp arm'],['grip-knob','Ball knob'],['grip-pin','Removable pin'],['grip-bolt','Clamp arm bolt'],['grip-bolt2','Clamp bolt with swivel tip']]},
+{id:'stand',t:'Bedside Charging Stand',k:'Product design · Cast epoxy',tags:['CAD','Fabrication'],badge:'Product',img:'stand-final1',tool:'Onshape',yr:'',
+ s:'A clip-on stand for iPhone, Apple Watch and AirPods, taken from a first PLA print to a reusable silicone mold and poured epoxy.',
+ spec:[['34','CAD revisions'],['13','printed prototypes'],['1.2 in','mold wall offset'],['≤3','colors per pour']],
+ sec:[['Design',['Holds any generation of AirPods, Apple Watch and iPhone; fits all Apple Watch chargers','Stores up to two cables and clips onto most bed frames']],
+ ['Iteration',['Design 6 added the AirPods slot and cable slots but was weak along its layer lines','Design 12 worked but was hard to pull from a mold, so Design 13 reworked the phone area']],
+ ['Production',['3D-printed mold box with a 1.2 in offset makes a durable, stretchy silicone mold','Two or more colors poured in waterfall patterns: black, green, blue, purple, brown or red with white, all white, or custom']]],
+ g:[['stand-final1','Finished stands'],['stand-final3','In use'],['stand-render','Final Onshape model'],['stand-mold','Silicone mold'],['stand-pour','Epoxy pour'],['stand-p12','Design 12'],['stand-p6','Design 6']]}
+];
+const im=n=>'img/'+n+'.jpg';
+
+/* project cards */
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(p=>`<button class="card rv" data-id="${p.id}" data-tags="${p.tags.join(',')}"><span class="badge">${esc(p.badge)}</span><div class="im"><img src="${im(p.img)}" alt="" loading="lazy"></div><div class="bd"><span class="lbl">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="meta"><span>${esc(p.tags.join(' · '))}</span><span>${esc(p.tool)} →</span></div></div></button>`).join('');
+const tags=['All','CAD','Structures','Fabrication','Electronics'];
+const chips=document.getElementById('chips');
+chips.innerHTML=tags.map((t,i)=>`<button aria-pressed="${i==0}">${t}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));const t=b.textContent;grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',t!='All'&&!c.dataset.tags.split(',').includes(t)))});
+if(matchMedia('(hover:hover)').matches&&!RM)grid.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='')});
+
+/* dialog */
+const dlg=document.getElementById('dlg'),sc=document.getElementById('sc'),gc=document.getElementById('gc');
+let gi=0,gn=0;
+function openP(id,push){const p=P.find(x=>x.id==id);if(!p)return;
+  document.getElementById('dK').textContent=p.k;document.getElementById('dT').textContent=p.t;
+  sc.innerHTML=p.g.map(([f,c])=>`<figure><img src="${im(f)}" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+  gn=p.g.length;gi=0;gc.textContent=`1 / ${gn}`;
+  document.getElementById('info').innerHTML=`<p>${esc(p.s)}</p><div class="spec">${p.spec.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`+p.sec.map(([h,l])=>`<h4>${esc(h)}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+(p.links?`<div class="lnks">${p.links.map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</div>`:'');
+  if(!dlg.open)dlg.showModal();sc.scrollLeft=0;
+  if(push&&location.hash!='#'+id)location.hash=id;}
+function closeP(){if(dlg.open)dlg.close();}
+dlg.addEventListener('close',()=>{if(P.some(p=>'#'+p.id==location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash='work'}}});
+document.getElementById('dX').onclick=closeP;
+dlg.addEventListener('click',e=>{if(e.target==dlg)closeP()});
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(c.dataset.id,true)});
+const go=d=>{gi=Math.max(0,Math.min(gn-1,gi+d));sc.scrollTo({left:gi*sc.clientWidth,behavior:RM?'auto':'smooth'})};
+document.getElementById('gp').onclick=()=>go(-1);document.getElementById('gn').onclick=()=>go(1);
+sc.addEventListener('scroll',()=>{gi=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));gc.textContent=`${gi+1} / ${gn}`},{passive:true});
+dlg.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){go(1);e.preventDefault()}if(e.key=='ArrowLeft'){go(-1);e.preventDefault()}});
+const route=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id==h))openP(h,false);else if(dlg.open&&!h)closeP()};
+addEventListener('hashchange',route);route();
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,n=+b.dataset.n,d=+(b.dataset.d||0),t0=performance.now();
+  const step=t=>{const k=RM?1:Math.min(1,(t-t0)/1100),v=n*(1-Math.pow(1-k,3));b.textContent=v.toFixed(d);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(b=>cio.observe(b));
+
+/* load check */
+const MAX=55,REQ=41.6;document.getElementById('req').style.left=(REQ/MAX*100)+'%';
+const vF=document.getElementById('vFill');
+function setV(v){const b1=document.getElementById('v1'),b2=document.getElementById('v2');b1.setAttribute('aria-pressed',v==1);b2.setAttribute('aria-pressed',v==2);
+  if(v==1){vF.style.width=(6.5/MAX*100)+'%';vF.classList.add('bad');document.getElementById('vName').textContent='Version 1 ribs';document.getElementById('vVal').textContent='≈6.5 g capacity';document.getElementById('verdict').textContent='Fails: about one sixth of the required load.'}
+  else{vF.style.width=(REQ*1.25/MAX*100)+'%';vF.classList.remove('bad');document.getElementById('vName').textContent='Redesigned ribs';document.getElementById('vVal').textContent='passes at 41.6 g × 1.25 / 1.4';document.getElementById('verdict').textContent='Passes with flight safety factors. Next: static proof test.'}}
+document.getElementById('v1').onclick=()=>setV(1);document.getElementById('v2').onclick=()=>setV(2);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setV(1);o.disconnect()}},{threshold:.4}).observe(document.getElementById('v1'));
+
+/* iterations */
+const IT=[['stand-p1','Design 1','The first prototype: simple and easy to print, but it didn\'t fit every phone or charger and had sharp edges.'],['stand-p5','Design 5','No universal charging hole for AirPods yet.'],['stand-p6','Design 6','Added an AirPods slot and the first cable-management slots. Printed in 3 parts and melted together; weak along layer lines.'],['stand-p12','Design 12','Fully functional, but the phone charger area and four small pins made it very hard to demold.'],['stand-p13','Design 13','Reworked the phone charger area and left the AirPods and Watch areas untouched. Ready to mold.'],['stand-mold','Silicone mold','A printed mold box with a 1.2 in offset gives a durable mold that stretches off the hardened epoxy.'],['stand-final2','Final product','Poured in two or more colors in waterfall patterns.']];
+const iter=document.getElementById('iter');
+iter.innerHTML=IT.map(([f,n],i)=>`<img src="${im(f)}" alt="${esc(n)}" class="${i?'':'on'}" loading="lazy">`).join('')+'<span class="tag" id="itag"></span>';
+const itr=document.getElementById('itr');
+const setI=()=>{const i=+itr.value;iter.querySelectorAll('img').forEach((m,j)=>m.classList.toggle('on',i==j));document.getElementById('itag').textContent=IT[i][1];document.getElementById('inote').textContent=IT[i][2]};
+itr.addEventListener('input',setI);setI();
+
+/* copy email */
+document.getElementById('copyEm').onclick=async()=>{const s=document.getElementById('cpS');try{await navigator.clipboard.writeText('aalexand@caltech.edu');s.textContent='Copied'}catch(e){s.textContent='Select the address below'}setTimeout(()=>s.textContent='aalexand@caltech.edu',2200)};
+
+/* 3D model: the real Onshape assembly (model.glb), mm units, axis along Z */
+const stage=document.getElementById('stage'),cv=document.getElementById('gl'),partsEl=document.getElementById('parts'),ld=document.getElementById('ld');
+const PARTS=[
+ {n:'Flywheel',ids:[6],ex:[0,0,300],spin:1},
+ {n:'Pulley',ids:[4],ex:[0,0,70],spin:1},
+ {n:'Outer shaft',ids:[2],ex:[0,0,170],spin:1},
+ {n:'Inner spindle',ids:[3],ex:[0,0,-230]},
+ {n:'Spindle support',ids:[7],ex:[0,0,-40]},
+ {n:'Rail slider',ids:[5],ex:[0,-170,0]},
+ {n:'Locking tab',ids:[11,9],ex:[0,0,-380]},
+ {n:'Set screw',ids:[0],ex:[0,0,400],spin:1},
+ {n:'Rail lock screw',ids:[1,8,10],ex:[150,-210,0]}
+];
+function start3D(){
+  if(!window.THREE)throw 0;
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,10,20000);
+  S.add(new THREE.HemisphereLight(0xffffff,0x3a4a5c,.95));
+  const l1=new THREE.DirectionalLight(0xffffff,.8);l1.position.set(600,1000,900);S.add(l1);
+  const l2=new THREE.DirectionalLight(0x9fc3ff,.35);l2.position.set(-900,-300,-700);S.add(l2);
+  const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+  const col=n=>{probe.style.color=`var(${n})`;return new THREE.Color(getComputedStyle(probe).color)};
+  const root=new THREE.Group();S.add(root);
+  let parts=[],hi=null,ready=false,spinG=null;
+  const paint=()=>{if(!ready)return;const steel=col('--steel'),ink=col('--ink'),acc=col('--acc');
+    parts.forEach(p=>p.meshes.forEach(m=>{const on=p.n==hi;m.material.color.copy(on?acc:steel);m.material.emissive.copy(on?acc:steel).multiplyScalar(on?.25:0);m.userData.edge.color.copy(ink)}))};
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+  const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer;
+  fetch('model.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
+    const byId={};D.parts.forEach(p=>{const q=new Int16Array(b64(p.p)),pos=new Float32Array(q.length);for(let i=0;i<q.length;i++)pos[i]=q[i]/D.q;
+      const nn=new Int8Array(b64(p.n)),nrm=new Float32Array(nn.length);for(let i=0;i<nn.length;i++)nrm[i]=nn[i]/127;
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nrm,3));
+      g.setIndex(new THREE.BufferAttribute(p.i32?new Uint32Array(b64(p.i)):new Uint16Array(b64(p.i)),1));byId[p.id]=new THREE.Mesh(g)});
+    const fw=byId[6];fw.geometry.computeBoundingBox();const bb=fw.geometry.boundingBox,ax=new THREE.Vector3((bb.min.x+bb.max.x)/2,(bb.min.y+bb.max.y)/2,0);
+    spinG=new THREE.Group();spinG.position.copy(ax);root.add(spinG);
+    parts=PARTS.map(P=>{const grp=new THREE.Group(),meshes=[];
+      P.ids.forEach(i=>{const o=byId[i];if(!o)return;
+        o.material=new THREE.MeshStandardMaterial({metalness:.25,roughness:.5,side:THREE.DoubleSide});
+        const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,28),new THREE.LineBasicMaterial({transparent:true,opacity:.45}));o.userData.edge=e.material;o.add(e);
+        o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.set(1,1,1);if(P.spin)o.position.sub(ax);grp.add(o);meshes.push(o)});
+      (P.spin?spinG:root).add(grp);return{n:P.n,grp,ex:new THREE.Vector3(...P.ex),meshes}});
+    ready=true;paint();ld.remove();
+  }).catch(()=>{stage.classList.add('nogl');ld.remove();partsEl.innerHTML=''});
+  partsEl.innerHTML=PARTS.map(p=>`<button data-p="${esc(p.n)}">${esc(p.n)}</button>`).join('');
+  const setHi=n=>{hi=n;paint()};
+  partsEl.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)setHi(b.dataset.p)});
+  partsEl.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)setHi(b.dataset.p)});
+  partsEl.addEventListener('pointerleave',()=>setHi(null));partsEl.addEventListener('focusout',()=>setHi(null));
+  let ry=.62,rx=.32,drag=null,auto=!RM,exBtn=false,ex=0,wheel=0;
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry,rx};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;ry=drag.ry+(e.clientX-drag.x)*.008;rx=Math.max(-.7,Math.min(1.1,drag.rx+(e.clientY-drag.y)*.006))});
+  cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('pointercancel',()=>drag=null);
+  const eb=document.getElementById('exBtn'),sb=document.getElementById('spBtn');sb.setAttribute('aria-pressed',auto);
+  eb.onclick=()=>{exBtn=!exBtn;eb.setAttribute('aria-pressed',exBtn);eb.textContent=exBtn?'Assemble':'Explode'};
+  sb.onclick=()=>{auto=!auto;sb.setAttribute('aria-pressed',auto)};
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
+  const ro=new ResizeObserver(size);ro.observe(cv);size();
+  let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(stage);
+  const tgt=new THREE.Vector3(-30,-10,0);
+  function frame(){requestAnimationFrame(frame);if(!vis||!ready)return;
+    const sT=Math.max(0,Math.min(1,scrollY/(innerHeight*.45)));
+    ex+=((exBtn?1:sT)-ex)*(RM?1:.08);const e=ex*ex*(3-2*ex);
+    if(auto&&!drag)ry+=.0025;if(auto)wheel+=.018;
+    parts.forEach(p=>{p.grp.position.copy(p.ex).multiplyScalar(e)});
+    spinG.rotation.z=wheel;
+    const d=(1620+e*1000)*Math.max(1,1/C.aspect);
+    C.position.set(tgt.x+d*Math.sin(ry)*Math.cos(rx),tgt.y+d*Math.sin(rx),tgt.z+d*Math.cos(ry)*Math.cos(rx));C.lookAt(tgt);
+    R.render(S,C)}
+  frame();
+}
+try{start3D()}catch(e){stage.classList.add('nogl');partsEl.innerHTML='';ld.remove()}
+}
+</script>
+</body>
+</html>
