@@ -91,7 +91,7 @@ nav .li{background:var(--blue);color:#fff!important;margin-left:6px;padding-inli
     <div class="stage" id="stage">
             <canvas id="gl" aria-label="Interactive 3D model of a rail-mounted flywheel pulley. Drag to rotate."></canvas>
       <div class="ld" id="ld">Loading model…</div>
-      <img class="fb" src="img/cad-exploded.jpg" alt="Exploded view drawing of the flywheel pulley assembly">
+      <img class="fb" src="cad-exploded.jpg" alt="Exploded view drawing of the flywheel pulley assembly">
       <div class="ctrl"><button id="exBtn" aria-pressed="false">Explode</button><button id="spBtn" aria-pressed="true">Spin</button></div>
       <div class="tb"><div><span>Part</span>Flywheel pulley assembly</div><div class="hm"><span>Award</span>TSA Nationals 2026, 3rd</div><div><span>CAD</span>Onshape</div></div>
     </div>
@@ -180,7 +180,7 @@ input[type=range]{width:100%;margin:16px 0 6px;accent-color:var(--acc);height:28
     <div class="pc rv">
       <div class="lbl">PARSEC Rocketry · COPV bracket load check</div>
       <h3>The first rib design held 6.5 g. It needed 41.6 g.</h3>
-      <div class="lfig"><img src="img/parsec-bracket.jpg" alt="Bottom cone bracket with ribs" loading="lazy"></div>
+      <div class="lfig"><img src="parsec-bracket.jpg" alt="Bottom cone bracket with ribs" loading="lazy"></div>
       <p>I checked the brackets against NASA's mass acceleration curve for a ~9 kg loaded helium tank. Version one failed badly, so I redesigned the ribs.</p>
       <div class="bar"><div class="t"><span id="vName">Version 1 ribs</span><span id="vVal">≈6.5 g capacity</span></div><div class="trk"><div class="fill bad" id="vFill" style="width:0"></div><div class="req" id="req"></div></div></div>
       <div class="tog" role="group" aria-label="Choose design version"><button id="v1" aria-pressed="true">Version 1</button><button id="v2" aria-pressed="false">Redesigned ribs</button></div>
@@ -358,7 +358,7 @@ const P=[
  ['Production',['3D-printed mold box with a 1.2 in offset makes a durable, stretchy silicone mold','Two or more colors poured in waterfall patterns: black, green, blue, purple, brown or red with white, all white, or custom']]],
  g:[['stand-final1','Finished stands'],['stand-final3','In use'],['stand-render','Final Onshape model'],['stand-mold','Silicone mold'],['stand-pour','Epoxy pour'],['stand-p12','Design 12'],['stand-p6','Design 6']]}
 ];
-const im=n=>'img/'+n+'.jpg';
+const im=n=>''+n+'.jpg';
 
 /* project cards */
 const grid=document.getElementById('grid');
