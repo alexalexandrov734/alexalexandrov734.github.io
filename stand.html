@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedside charging stand, Alex Alexandrov</title>
+<meta name="description" content="A bedside charging stand cast in epoxy: 34 CAD revisions, 13 prints and one silicone mold.">
+<meta name="theme-color" content="#F3F5F2">
+<style>/* fade between pages; it has to be known before site.css arrives */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>
+/* Set the theme before anything paints: the saved choice first, then the visitor's system setting. */
+(function(){
+  var d=document.documentElement,s=null;
+  d.classList.add('js');
+  try{s=localStorage.getItem('theme')}catch(e){}
+  if(s!=='dark'&&s!=='light')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  d.dataset.theme=s;
+  document.querySelector('meta[name=theme-color]').content=s==='dark'?'#0B0D0E':'#F3F5F2';
+})()
+</script>
+<link rel="preload" href="fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the project</a>
+<div class="page pg-stand">
+
+<header class="top">
+  <a href="./#charging-stand">Close<span class="desk"> and go back to the shaft</span></a>
+  <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span>Dark<span class="desk"> theme</span></span><i aria-hidden="true"></i></button>
+</header>
+
+<main id="main">
+<section class="split">
+  <div class="split-text">
+    <h1>Bedside charging stand</h1>
+    <p class="desk">The finished stands are poured epoxy, two or more colors in each.</p>
+    <p class="desk tally">34 CAD revisions<br>13 prints<br>1 mold</p>
+    <p class="phone">Poured epoxy, two or more colors in each. 34 CAD revisions, 13 prints, 1 mold.</p>
+  </div>
+  <img class="ph" src="img/stand_finished-1400.webp" width="1400" height="1867" fetchpriority="high" alt="Three finished epoxy stands, green, blue and purple, on a wooden table outdoors">
+</section>
+
+<section class="sd-prints">
+  <img class="ph" src="img/stand-p12.webp" width="1050" height="1400" loading="lazy" alt="Design 12 in two pieces on my desk">
+  <div class="sd-list">
+    <h2>What changed, print by print</h2>
+    <div class="print desk"><h3>Design 1</h3><p class="desk">Simple and easy to print, but it didn’t fit every phone or charger, and the edges were sharp.</p></div>
+    <div class="print"><h3>Design 6</h3><p class="desk">I added slots for the AirPods and the cables. I printed it in three parts and melted them together. It was weak along the layer lines.</p><p class="phone">Weak along the layer lines.</p></div>
+    <div class="print"><h3>Design 12</h3><p class="desk">Fully working. The phone holder and four small pins made it very hard to pull from a mold.</p><p class="phone">Fully working, but very hard to pull from a mold.</p></div>
+    <div class="print"><h3>Design 13</h3><p class="desk">I reworked the phone holder and left the AirPods and watch areas alone. Ready to mold.</p><p class="phone">I reworked the phone holder. Ready to mold.</p></div>
+  </div>
+</section>
+
+<section class="sd-mold">
+  <div>
+    <h2>One mold, many pours</h2>
+    <p class="desk">I printed a mold box with a 1.2 inch offset around the stand. That leaves enough silicone to stay strong and still stretch off hard epoxy.</p>
+    <p class="desk">Then I pour two or more colors in a waterfall pattern.</p>
+    <p class="phone">A 1.2 inch offset leaves enough silicone to stay strong and still stretch off hard epoxy.</p>
+  </div>
+  <img class="ph sd-box" src="img/stand-mold.webp" width="1050" height="1400" loading="lazy" alt="The printed mold box with blue silicone inside">
+  <img class="ph sd-pour desk" src="img/stand-pour.webp" width="1050" height="1400" loading="lazy" alt="A purple and clear cast stand lying across the silicone mold">
+</section>
+</main>
+
+<footer class="foot">
+  <a class="next" href="puzzle.html">Next: reactor puzzle box</a>
+  <a class="desk" href="mailto:aalexand@caltech.edu">Email me about this project</a>
+</footer>
+</div>
+</body>
+</html>

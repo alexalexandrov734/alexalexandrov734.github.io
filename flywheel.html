@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rail-mounted flywheel pulley, Alex Alexandrov</title>
+<meta name="description" content="A rail-mounted flywheel pulley modeled and drawn in Onshape in three hours. 3rd in CAD at TSA Nationals 2026.">
+<meta name="theme-color" content="#F3F5F2">
+<style>/* fade between pages; it has to be known before site.css arrives */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>
+/* Set the theme before anything paints: the saved choice first, then the visitor's system setting. */
+(function(){
+  var d=document.documentElement,s=null;
+  d.classList.add('js');
+  try{s=localStorage.getItem('theme')}catch(e){}
+  if(s!=='dark'&&s!=='light')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  d.dataset.theme=s;
+  document.querySelector('meta[name=theme-color]').content=s==='dark'?'#0B0D0E':'#F3F5F2';
+})()
+</script>
+<link rel="preload" href="fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the project</a>
+<div class="page pg-flywheel">
+
+<header class="top">
+  <a href="./#top">Close<span class="desk"> and go back to the shaft</span></a>
+  <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span>Dark<span class="desk"> theme</span></span><i aria-hidden="true"></i></button>
+</header>
+
+<main id="main">
+<section class="fw-hero">
+  <div class="fw-head">
+    <h1>Rail-mounted flywheel pulley</h1>
+    <p class="desk">3rd in CAD at TSA Nationals 2026. I modeled and drew the whole assembly in Onshape inside a three-hour limit.</p>
+    <p class="phone">3rd in CAD at TSA Nationals 2026. Modeled and drawn in Onshape in three hours.</p>
+  </div>
+  <div class="fw-row" role="group" aria-label="The parts pulled apart along the shaft">
+    <img src="img/c_row.webp" width="2400" height="1173" fetchpriority="high" alt="All parts of the pulley pulled apart along the shaft">
+    <div class="fw-labels desk">
+      <span style="--x:16;--y:190">Locking tab</span>
+      <span style="--x:166;--y:166">Inner spindle</span>
+      <span style="--x:376;--y:400">Spindle support</span>
+      <span style="--x:636;--y:460">Rail slider</span>
+      <span style="--x:728;--y:10">Flywheel</span>
+      <span style="--x:888;--y:320">Outer shaft</span>
+      <span style="--x:1276;--y:538">V pulley</span>
+      <span style="--x:1072;--y:538">Set screw, in purple</span>
+    </div>
+  </div>
+  <p class="fw-hint phone">Swipe along the shaft to see every part.</p>
+</section>
+
+<section class="fw-lip">
+  <div>
+    <h2>A lip to stop slip-off</h2>
+    <p class="desk">The pulley is a revolve with a recessed lip to reduce slip-off. It sits on a square section of the outer shaft, and one set screw holds it there.</p>
+    <p class="phone">The pulley has a recessed lip to reduce slip-off. It sits on a square section of the shaft, held by one set screw.</p>
+  </div>
+  <div class="fw-draw"><img class="ink" src="img/draw_pulley.webp" width="890" height="448" loading="lazy" alt="My drawing of the V pulley: groove detail and front view, dimensions in millimeters"></div>
+</section>
+
+<section class="fw-rail">
+  <img class="ink desk" src="img/draw_rail.webp" width="1305" height="796" loading="lazy" alt="My drawing of the rail slider, dimensions in millimeters">
+  <div>
+    <h2>The slider sits off center</h2>
+    <p class="desk">I moved the rail slider’s attachment point to one side to spread the weight.</p>
+    <p class="desk">Where the support shaft seats, a lip and an O-ring groove cut down wobble.</p>
+    <p class="phone">I moved its attachment point to one side to spread the weight. A lip and an O-ring groove at the support shaft cut down wobble.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="next" href="parsec.html">Next: lander tank brackets</a>
+  <a class="desk" href="mailto:aalexand@caltech.edu">Email me about this part</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,829 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alex Alexandrov — Mechanical Engineering</title>
-<meta name="description" content="Alex Alexandrov, Caltech mechanical engineering student. Flight brackets for a rocket lander, a welded race-car chassis, TSA national CAD placements and cast-epoxy products.">
-<meta name="claude:search" content="A personal engineering portfolio website for a mechanical engineering student. A big name shatters into particles as you scroll, and scrolling takes a live 3D model of his flywheel pulley apart one part at a time; projects in rocketry brackets, CAD, electronics and fabrication open into photo galleries; project sheets include a hold-to-load bracket test and a prototype slider. Brushed aluminum look; similar to a designer or engineer portfolio site.">
-<script>(function(){var d=document.documentElement;d.classList.add('js');var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=d.dataset.theme;d.dataset.mode=s||(t=='dark'||t=='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));if(s)d.dataset.pinned='1'})()</script>
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/lenis.css">
-<style>
-/* Direction: everything sits on a sheet of bare aluminum, the material of the PARSEC brackets.
-   The ground carries the sheet's rolling grain and the light of one shop lamp. One accent: the teal
-   of the silicone mold and epoxy pours. The scroll moment: the flywheel pulley comes apart part by part. */
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:Geist;src:url(fonts/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--bg:#c7cbc9;--bg2:#d6dad8;--plate:#dfe3e1;--ink:#121514;--mute:#4a5250;--line:rgba(18,21,20,.16);--line2:rgba(18,21,20,.3);--acc:#08665f;--acc-ink:#fff;--metal:#eef1ef;--edge:#1a1d1c;--lamp:rgba(255,255,255,.55);--grain:.075;--shadow:rgba(18,30,28,.28);
- --disp:Archivo,'Arial Narrow',sans-serif;--sans:Geist,system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'Geist Mono',ui-monospace,Consolas,monospace;
- --out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);--settle:cubic-bezier(.2,.7,.1,1);--inout:cubic-bezier(.65,0,.35,1)}
-:root[data-mode=dark]{--bg:#111413;--bg2:#171b1a;--plate:#1c2120;--ink:#e4e9e7;--mute:#98a29f;--line:rgba(228,233,231,.13);--line2:rgba(228,233,231,.26);--acc:#45c6b9;--acc-ink:#05211e;--metal:#8f9996;--edge:#e4e9e7;--lamp:rgba(160,200,195,.07);--grain:.05;--shadow:rgba(0,0,0,.6)}
-@media (prefers-color-scheme:dark){:root:not([data-mode]){--bg:#111413;--bg2:#171b1a;--plate:#1c2120;--ink:#e4e9e7;--mute:#98a29f;--line:rgba(228,233,231,.13);--line2:rgba(228,233,231,.26);--acc:#45c6b9;--acc-ink:#05211e;--metal:#8f9996;--edge:#e4e9e7;--lamp:rgba(160,200,195,.07);--grain:.05}}
-html,body{background:var(--bg);color:var(--ink)}
-*{box-sizing:border-box;min-width:0}
-html{overflow-x:clip;scroll-padding-top:76px}
-body{margin:0;font:16.5px/1.6 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
-/* the sheet: rolling grain plus one lamp */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 72% 18%,var(--lamp),transparent 62%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0025 0.75' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 0 0 0 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:1}
-:root[data-mode=dark] body::before{filter:invert(1)}
-@media (prefers-color-scheme:dark){:root:not([data-mode]) body::before{filter:invert(1)}}
-body::before{opacity:calc(var(--grain) * 10)}
-h1,h2,h3,h4{margin:0;font-family:var(--disp);font-stretch:78%;font-weight:760;line-height:1;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(40px,5.2vw,76px);line-height:.94}
-a{color:inherit}
-button,input{font:inherit;color:inherit;letter-spacing:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
-.band{padding:clamp(72px,10vw,150px) max(5vw,18px)}
-.wrap{max-width:1320px;margin:0 auto}
-.kick{display:flex;gap:10px;align-items:center;color:var(--mute)}
-.kick::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
-.lede{font-size:clamp(17px,1.35vw,20px);color:var(--mute);max-width:34em;margin:18px 0 0}
-.js [data-reveal]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .8s var(--out),transform .8s var(--out);transition-delay:calc(var(--i,0)*70ms)}
-.js [data-reveal].is-in{opacity:1;transform:none}
-
-/* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.btn:hover{border-color:var(--ink)}
-.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.solid:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.btn .lab{display:inline-flex;gap:10px;align-items:center;pointer-events:none}
-.mag{transition:transform .5s var(--spring),background .2s,border-color .2s,color .2s}
-.mag .lab{transition:transform .5s var(--spring)}
-.mag.pull,.mag.pull .lab{transition:transform .12s linear,background .2s,border-color .2s,color .2s}
-
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:18px;padding:12px max(3vw,14px);transition:background .3s,box-shadow .3s}
-.nav.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-.mark{transition:opacity .3s;font-family:var(--disp);font-stretch:78%;font-weight:780;font-size:21px;letter-spacing:-.01em;text-decoration:none;margin-right:auto;line-height:1}
-.links{display:flex;gap:2px}
-.links a{text-decoration:none;font-weight:550;font-size:14.5px;padding:9px 12px;border-radius:999px;transition:background .2s}
-.links a:hover{background:var(--line)}
-.links a.li{border:1px solid var(--line2);margin-left:6px}
-/* toggle squash */
-.sw{position:relative;width:58px;height:32px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);cursor:pointer;padding:0;flex:none}
-.sw .k{position:absolute;top:3px;left:3px;width:24px;height:24px;transition:transform .46s var(--spring)}
-.sw .k i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--ink);color:var(--bg)}
-.sw .k svg{width:13px;height:13px}
-.sw[aria-checked=true] .k{transform:translateX(26px)}
-.menu-b{display:none}
-.menu{position:fixed;z-index:39;top:62px;right:max(3vw,14px);width:min(280px,calc(100vw - 28px));padding:8px;border-radius:22px;background:var(--plate);border:1px solid var(--line);box-shadow:0 30px 60px -30px var(--shadow);display:grid;visibility:hidden;opacity:0;transform:scale(.6);transition:transform .45s var(--out),opacity .25s,visibility 0s .45s}
-.menu.open{visibility:visible;opacity:1;transform:none;transition:transform .45s var(--out),opacity .2s}
-.menu a{padding:13px 16px;border-radius:14px;text-decoration:none;font-weight:600;font-size:17px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s var(--out),background .2s}
-.menu.open a{opacity:1;transform:none;transition-delay:calc(var(--i)*35ms + 60ms)}
-.menu a:hover{background:var(--line)}
-@media(max-width:860px){.links{display:none}.menu-b{display:inline-flex;min-height:40px;padding:0 16px;font-size:14px}}
-
-/* hero stage */
-.stage{position:relative;height:430svh}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline:none}
-#gl:active{cursor:grabbing}
-.fb{display:none;position:absolute;inset:12vh 4vw 14vh 44vw;width:auto;height:auto;max-width:52vw;max-height:72vh;object-fit:contain;mix-blend-mode:multiply}
-.nogl .fb{display:block}.nogl #gl{display:none}
-.hero-copy{position:absolute;left:max(5vw,18px);top:clamp(110px,20vh,200px);width:min(50vw,760px);pointer-events:none}
-.hero-kick{color:var(--ink);font-size:13px;letter-spacing:.16em}
-.hero-copy h1{font-size:clamp(66px,10.2vw,184px);line-height:.84;letter-spacing:-.03em;font-stretch:75%;font-weight:800;margin:22px 0 0}
-.hero-copy h1 span{display:block;width:max-content}
-.hero-copy h1 .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
-.hero-sub{margin:26px 0 0;font-family:var(--disp);font-stretch:75%;font-weight:500;font-size:clamp(24px,2.4vw,40px);line-height:1;letter-spacing:-.01em;color:var(--mute)}
-#shatter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-meta{position:absolute;right:max(3vw,14px);top:86px;text-align:right;color:var(--mute);line-height:1.9;pointer-events:none}
-.hero-meta b{color:var(--ink);font-weight:500}
-.hero-ctl{position:absolute;left:max(5vw,18px);bottom:clamp(26px,6vh,56px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-/* button to progress */
-.prog{position:relative;overflow:hidden;min-height:52px;width:var(--w,214px);padding:0;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:width .6s var(--out),background .4s,color .4s,border-color .4s;text-align:left}
-.prog .pf{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .4s}
-.prog .pl{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 22px;height:100%;min-height:50px;font-weight:600;font-size:15px;white-space:nowrap}
-.prog .pcount{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;opacity:.8;font-variant-numeric:tabular-nums}
-.prog.run{--w:min(360px,calc(100vw - 2*max(5vw,18px)));background:color-mix(in srgb,var(--bg2) 75%,transparent);color:var(--ink);border-color:var(--line2);backdrop-filter:blur(8px)}
-.prog.run .pf{opacity:.9}
-.prog.run .pl{mix-blend-mode:normal}
-.hero-ctl .btn{background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(6px)}
-.bom{position:absolute;left:max(5vw,18px);top:58%;transform:translateY(-50%);margin:0;padding:0;list-style:none;width:250px;opacity:0;pointer-events:none}
-.bom.live{pointer-events:auto}
-.bom li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:default;transition:background .25s,color .25s,opacity .3s;font-size:14.5px;font-weight:550}
-.bom li .n{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em}
-.bom li .t{font-family:var(--mono);font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s}
-.bom li.off{color:var(--mute)}.bom li.off .t{opacity:1}
-.bom li.on{background:var(--acc);color:var(--acc-ink)}.bom li.on .n,.bom li.on .t{color:var(--acc-ink);opacity:1}
-.bom li:hover{background:var(--line)}.bom li.on:hover{background:var(--acc)}
-.bom-h{margin:0 0 10px 10px;color:var(--mute)}
-/* skeleton handoff */
-.sk-bar{display:block;height:11px;border-radius:4px;background:linear-gradient(90deg,var(--line) 0 30%,color-mix(in srgb,var(--line) 30%,transparent) 50%,var(--line) 70% 100%);background-size:300% 100%;animation:sheen 1.4s linear infinite}
-@keyframes sheen{from{background-position:100% 0}to{background-position:-50% 0}}
-.bom .nm{position:relative;display:block}
-.bom .nm .sk-bar{position:absolute;left:0;top:50%;margin-top:-5.5px;width:var(--sw,70%);transition:opacity .35s,transform .5s var(--out);transform-origin:left}
-.bom .nm span{display:block;opacity:0;filter:blur(6px);transition:opacity .5s,filter .6s var(--out)}
-.bom.ready .nm .sk-bar{opacity:0;transform:scaleX(.2)}
-.bom.ready .nm span{opacity:1;filter:none;transition-delay:calc(var(--i)*45ms)}
-.ro{position:absolute;right:max(3vw,14px);bottom:clamp(26px,6vh,56px);text-align:right;color:var(--mute);line-height:1.9;pointer-events:none}
-.ro b{display:block;font-family:var(--disp);font-stretch:74%;font-weight:780;font-size:clamp(40px,4.4vw,68px);line-height:.9;letter-spacing:-.02em;color:var(--ink);text-transform:none}
-.cap{position:absolute;left:max(5vw,18px);top:clamp(96px,14vh,140px);width:min(360px,34vw);opacity:0;pointer-events:none}
-.cap p{margin:10px 0 0;font-size:15.5px;color:var(--mute)}
-.cap strong{display:block;font-family:var(--disp);font-stretch:78%;font-size:30px;line-height:1;color:var(--ink);font-weight:760}
-.mload{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);color:var(--mute);transition:opacity .4s}
-.mload.gone{opacity:0}
-@media(max-width:860px){
-  .hero-kick{font-size:11px;letter-spacing:.12em}
- .hero-copy{width:auto;right:18px;top:92px}
- .hero-copy h1{font-size:clamp(52px,17vw,120px);margin-top:16px}
- .hero-sub{font-size:24px;margin-top:16px}
- .hero-meta,.bom,.cap{display:none}
- .ro{left:18px;right:18px;bottom:92px;text-align:left}
- .ro b{font-size:34px}
- .hero-ctl{bottom:22px;right:18px}
- .hero-ctl .btn{display:none}
- .prog{--w:100%}.prog.run{--w:100%}
-}
-
-/* stats */
-.stats{background:var(--ink);color:var(--bg);padding:0 max(5vw,18px)}
-.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.stats div{padding:34px 20px 30px;border-left:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
-.stats div:first-child{border-left:0;padding-left:0}
-.stats b{display:block;font-family:var(--disp);font-stretch:74%;font-weight:780;font-size:clamp(40px,4.6vw,72px);line-height:.9;letter-spacing:-.02em;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.stats b small{font-size:.45em;margin-left:3px;letter-spacing:0}
-.stats span{font-size:14px;opacity:.7;line-height:1.4;display:block;max-width:14em}
-@media(max-width:820px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-left:0;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);padding-left:0}.stats div:first-child{border-top:0}.stats div:nth-child(2){border-top:0}.stats div:last-child{grid-column:span 2}}
-
-/* work */
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-/* tap pill glide */
-.pills{position:relative;display:flex;padding:4px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
-.pills button{position:relative;z-index:1;min-height:38px;padding:0 15px;border:0;background:none;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute);transition:color .3s}
-.pills button[aria-pressed=true]{color:var(--bg)}
-.glide{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--ink);transition:transform .42s var(--settle),width .42s var(--settle)}
-/* search expand */
-.srch{position:relative;display:flex;align-items:center;height:48px;width:48px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 70%,transparent);transition:width .55s var(--out),border-color .3s;overflow:hidden}
-.srch.open{width:min(280px,72vw);border-color:var(--ink)}
-.srch button{flex:none;width:46px;height:46px;border:0;background:none;display:grid;place-items:center;cursor:pointer;border-radius:999px}
-.srch svg{width:18px;height:18px}
-.srch input{flex:1;height:100%;border:0;background:none;outline:none;font-size:15px;padding-right:16px;opacity:0;transition:opacity .3s .15s}
-.srch.open input{opacity:1}
-.srch input::placeholder{color:var(--mute)}
-.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,72px);row-gap:clamp(48px,6vw,88px);align-items:start}
-.work{display:block;text-decoration:none;color:inherit;will-change:transform;transform-origin:50% 0;border:1.5px solid var(--acc);border-radius:28px;padding:14px 22px 26px;transition:background .25s}
-.work:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
-.work .plate{margin:0 -8px}
-.work.low{margin-top:clamp(60px,9vw,150px)}
-.work.hide{display:none}
-.plate{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--plate);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 26px 50px -34px var(--shadow)}
-.plate img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s,transform .9s var(--out)}
-.plate.got img{opacity:1}
-.plate .sk-bar{position:absolute;inset:0;height:auto;border-radius:0;transition:opacity .5s}
-.plate.got .sk-bar{opacity:0}
-.work:hover .plate img{transform:scale(1.035)}
-.wmeta{display:flex;align-items:center;gap:14px;margin:20px 0 10px;color:var(--mute)}
-.wmeta .no{color:var(--ink)}
-.wmeta .bd{margin-left:auto;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
-.wmeta .bd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.work h3{font-size:clamp(30px,2.9vw,44px);line-height:.95;transition:color .25s}
-.work:hover h3{color:var(--acc)}
-.work p{margin:10px 0 0;color:var(--mute);max-width:32em}
-.work .tg{margin-top:14px;color:var(--mute)}
-.none{grid-column:1/-1;color:var(--mute);font-size:18px;display:none}
-@media(max-width:760px){.head{grid-template-columns:1fr}.ctrls{justify-content:flex-start}.works{grid-template-columns:1fr}.work.low{margin-top:0}.pills{overflow-x:auto;max-width:100%;scrollbar-width:none}}
-
-/* demos inside the project sheets */
-.dx{padding:6px 30px 30px}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;background:var(--bg2);border-radius:20px;padding:clamp(20px,2.6vw,32px)}
-.demo h4{font-size:clamp(26px,2.4vw,34px);margin:12px 0 14px}
-.demo p{margin:0 0 12px;color:var(--mute)}
-.demo .seg{background:var(--plate)}
-.fig{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#fff;margin-bottom:18px}
-.fig img{width:100%;height:100%;object-fit:contain}
-/* segmented version switch (pill glide) */
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
-.seg button{position:relative;z-index:1;min-height:42px;border:0;background:none;border-radius:999px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute);transition:color .3s}
-.seg button[aria-pressed=true]{color:var(--bg)}
-.seg .glide{top:4px;bottom:4px}
-/* gauge */
-.gauge{margin:26px 0 8px}
-.gnum{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.gnum b{font-family:var(--disp);font-stretch:74%;font-size:clamp(52px,5vw,76px);font-weight:780;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.gnum b small{font-size:.4em;margin-left:4px}
-.trk{position:relative;height:16px;margin:16px 0 44px;border-radius:4px;background:var(--bg2);border:1px solid var(--line)}
-.trk .fl{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink);width:0}
-.trk.fail .fl{background:repeating-linear-gradient(135deg,var(--ink) 0 6px,transparent 6px 10px)}
-.trk.pass .fl{background:var(--acc)}
-.tk{position:absolute;top:-6px;bottom:-6px;width:1.5px;background:var(--ink)}
-.tk span{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
-.tk.a span{left:auto;right:-2px;transform:none}
-.tk.v1{opacity:0;transition:opacity .4s}.trk.known .tk.v1{opacity:1}
-.crack{position:absolute;top:-10px;width:22px;height:36px;margin-left:-11px;opacity:0;transform:scale(.4);transition:opacity .2s,transform .4s var(--spring);color:var(--ink)}
-.trk.fail .crack{opacity:1;transform:none}
-/* hold to confirm */
-.hold{position:relative;overflow:hidden;width:100%;min-height:56px;border-radius:999px;border:1px solid var(--ink);background:none;cursor:pointer;font-weight:650;font-size:15.5px;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
-.hold .hf{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
-.hold .hl{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;mix-blend-mode:difference;color:#fff}
-.verdict{margin:16px 0 0;font-weight:600;font-size:17px;min-height:3em}
-.small{font-size:13.5px;color:var(--mute);margin:8px 0 0}
-.iter{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--bg2);margin-bottom:18px}
-.iter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
-.iter img.on{opacity:1}
-.iter .tag{position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:999px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:8px 0 4px;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--pct,0%),var(--line2) var(--pct,0%))}
-input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--line2)}
-input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--plate);box-shadow:0 0 0 1px var(--ink)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:4px solid var(--plate);box-shadow:0 0 0 1px var(--ink)}
-.ticks{display:flex;justify-content:space-between;color:var(--mute)}
-.inote{margin:14px 0 0;min-height:3.2em}
-@media(max-width:820px){.demo{grid-template-columns:1fr}.dx{padding:6px 18px 18px}}
-
-/* skills */
-.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
-.sk h3{font-size:30px;padding-bottom:14px;border-bottom:1.5px solid var(--ink);margin-bottom:6px}
-.sk ul{margin:0;padding:0;list-style:none}
-.sk li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.sk li b{font-weight:600}
-@media(max-width:980px){.sk{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}}
-@media(max-width:560px){.sk{grid-template-columns:1fr}}
-
-/* about */
-.ab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:start}
-.ab p{font-size:18px;margin:0 0 16px;max-width:36em}
-.tl{margin:0;padding:0;list-style:none}
-.tl li{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-.tl li:last-child{border-bottom:1px solid var(--line)}
-.tl .y{color:var(--mute);padding-top:3px}
-.tl b{display:block;font-weight:600}
-.tl small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-@media(max-width:860px){.ab{grid-template-columns:1fr}}
-
-/* contact */
-.ct{background:var(--ink);color:var(--bg)}
-.ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
-.ct h2{font-size:clamp(52px,8.6vw,150px);line-height:.86;font-stretch:72%;font-weight:800}
-.ct p{font-size:19px;opacity:.75;max-width:30em;margin:22px 0 0}
-.ct .kick{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.ct .btns{display:flex;flex-direction:column;gap:12px;min-width:min(340px,100%)}
-.ct .btn{border-color:color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg);justify-content:space-between;min-height:58px;padding:0 26px;font-size:16px}
-.ct .btn:hover{border-color:var(--bg)}
-.ct .btn.solid{background:var(--bg);color:var(--ink);border-color:var(--bg)}
-.ct .btn.solid:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.ct .btn .lab{width:100%;justify-content:space-between}
-.ct #cpS{font-weight:400;opacity:.75;font-size:14.5px}
-footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 60%,transparent);padding:22px max(5vw,18px) 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--bg) 14%,transparent)}
-@media(max-width:760px){.ct .wrap{grid-template-columns:1fr}}
-
-/* project sheet (dialog) */
-dialog{border:0;padding:0;width:min(1140px,94vw);max-height:92svh;background:var(--plate);color:var(--ink);border-radius:28px;box-shadow:0 50px 100px -40px rgba(0,0,0,.6);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(8,12,11,.62);backdrop-filter:blur(6px)}
-.dh{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:26px 30px 22px;position:sticky;top:0;background:var(--plate);z-index:2;border-bottom:1px solid var(--line)}
-.dh h3{font-size:clamp(34px,4vw,56px);margin-top:10px}
-.x{flex:none;width:48px;height:48px;border-radius:999px;border:1px solid var(--line2);background:none;font-size:22px;cursor:pointer}
-.db{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-.gal{padding:22px 0 22px 30px}
-.sc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px}
-.sc::-webkit-scrollbar{display:none}
-.sc figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start}
-.sc .ph{position:relative;aspect-ratio:4/3;background:#fff;border-radius:6px;overflow:hidden}
-.sc .ph img{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .5s}
-.sc .ph .sk-bar{position:absolute;inset:0;height:auto;border-radius:0;transition:opacity .5s}
-.sc .ph.got img{opacity:1}.sc .ph.got .sk-bar{opacity:0}
-.sc figcaption{padding:12px 2px 0;font-size:14px;color:var(--mute)}
-.gnav{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
-.gnav button{width:46px;height:46px;border-radius:999px;border:1px solid var(--line2);background:none;font-size:18px;cursor:pointer}
-.info{padding:22px 30px 30px}
-.info>p{margin:0 0 18px;font-size:17px}
-.info h4{margin:22px 0 8px;font-size:22px}
-.info ul{margin:0;padding-left:18px}.info li{margin:6px 0;font-size:15px}
-.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.spec div{padding:11px 13px;background:var(--plate)}
-.spec b{display:block;font-family:var(--disp);font-stretch:78%;font-size:24px;font-weight:760;line-height:1.05}
-.spec span{font-size:12.5px;color:var(--mute)}
-.lnks{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-@media(max-width:820px){.db{grid-template-columns:1fr}.gal{padding:18px 18px 0}.info{padding:18px}.dh{padding:20px 18px 16px}}
-
-@media (prefers-reduced-motion:reduce){
- .js [data-reveal]{opacity:1;transform:none;transition:none}
- *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-@media (hover:none){.work:hover .plate img{transform:none}}
-</style>
+<title>Alex Alexandrov, mechanical engineering</title>
+<meta name="description" content="Alex Alexandrov studies mechanical engineering at Caltech. Lander tank brackets, a flywheel pulley, a cast epoxy charging stand and a reactor puzzle box.">
+<meta name="theme-color" content="#F3F5F2">
+<style>/* fade between pages; it has to be known before site.css arrives */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>
+/* Old links such as /#parsec still open the right project. */
+(function(){
+  function go(){var m=/^#(parsec|puzzle|electrathon|flywheel|grip|stand)$/.exec(location.hash);if(m)location.replace(m[1]+'.html')}
+  go();addEventListener('hashchange',go);
+})();
+/* Set the theme before anything paints: the saved choice first, then the visitor's system setting. */
+(function(){
+  var d=document.documentElement,s=null;
+  d.classList.add('js');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    d.classList.add('moves');
+    /* The opening screen. Links that point at a section skip it. The choice is kept with the page's place in the history,
+       so a reload lands where it was. */
+    var o=history.state&&history.state.opens;
+    if(o==null)o=!location.hash||location.hash==='#top';
+    var keep=function(){history.replaceState({opens:o},'')};
+    keep();addEventListener('hashchange',keep);
+    if(o)d.classList.add('opens');
+  }
+  try{s=localStorage.getItem('theme')}catch(e){}
+  if(s!=='dark'&&s!=='light')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  d.dataset.theme=s;
+  document.querySelector('meta[name=theme-color]').content=s==='dark'?'#0B0D0E':'#F3F5F2';
+})()
+</script>
+<link rel="preload" href="fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/a_all.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="site.css">
+<script src="open.js" defer onerror="document.documentElement.classList.remove('opens')"></script>
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="opening" aria-hidden="true">
+  <i></i>
+  <canvas></canvas>
+  <div class="opening-name">
+    <div><span>Ale</span><b>x</b></div>
+    <div><span>Ale</span><b>x</b><span>androv</span></div>
+    <p>Caltech mechanical engineering 2030 <br>Open for summer 2027</p>
+  </div>
+</div>
+<div class="page">
 
-<nav class="nav" id="nav">
-  <a class="mark" href="#top">Alex Alexandrov</a>
-  <div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a><a class="li" href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-  <button class="sw" id="theme" role="switch" aria-checked="false" aria-label="Dark mode"><span class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" id="tIco"></svg></i></span></button>
-  <button class="btn menu-b" id="menuB" aria-expanded="false" aria-controls="menu">Menu</button>
-</nav>
-<div class="menu" id="menu"><a href="#work" style="--i:0">Work</a><a href="#skills" style="--i:1">Skills</a><a href="#about" style="--i:2">About</a><a href="#contact" style="--i:3">Contact</a><a href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399" target="_blank" rel="noopener" style="--i:4">LinkedIn ↗</a></div>
+<header class="hero" id="top">
+  <span class="shaft" aria-hidden="true"></span>
+  <img class="hero-pulley" src="img/a_all.webp" width="1900" height="1593" fetchpriority="high" alt="The rail-mounted flywheel pulley, assembled, standing on its shaft. The six-spoke pulley is teal.">
+  <button class="turn-back" type="button" hidden>Turn it back</button>
+  <nav class="nav" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a class="desk" href="#about">About</a>
+    <a href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399">LinkedIn</a>
+    <a href="mailto:aalexand@caltech.edu">Email</a>
+    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span>Dark<span class="desk"> theme</span></span><i aria-hidden="true"></i></button>
+  </nav>
+  <div class="hero-text">
+    <h1>Alex <br>Alexandrov</h1>
+    <div class="hero-intro">
+      <p>Caltech mechanical engineering 2030</p>
+      <div class="beside"><a class="open" href="flywheel.html">Open the flywheel pulley</a> <span class="turn-hint">Drag the pulley to turn it.</span></div>
+    </div>
+  </div>
+</header>
 
 <main>
-<section class="stage" id="top" aria-label="Introduction and 3D model">
-  <div class="pin" id="pin">
-    <canvas id="gl" tabindex="-1" aria-label="3D model of Alex's rail-mounted flywheel pulley assembly. Scroll to take it apart, drag to turn it."></canvas>
-    <img class="fb" src="cad-exploded.jpg" alt="Exploded view drawing of the flywheel pulley assembly">
-    <div class="mload mono" id="mload">Loading the Onshape assembly</div>
-    <div class="hero-copy" id="heroCopy">
-      <div class="hero-kick mono" id="heroKick">Caltech · Mechanical Engineering · 2030</div>
-      <h1 id="name"><span>Alex<i class="bl"></i></span><span>Alexandrov<i class="bl"></i></span></h1>
-      <p class="hero-sub" id="heroSub">Engineering portfolio</p>
+
+<section class="lander" id="projects" aria-labelledby="h-lander">
+  <span class="shaft" aria-hidden="true"></span>
+  <img class="lander-fly desk" src="img/a_fly.webp" width="924" height="576" loading="lazy" alt="The flywheel disc from the pulley, one part up the shaft">
+  <div class="lander-head">
+    <h2 id="h-lander">Lander tank brackets</h2>
+    <p>These hold three helium tanks on Icarus, PARSEC Rocketry’s self-landing rocket lander. I designed everything in teal.<span class="turn-hint"> Drag the lander to turn it.</span></p>
+    <p class="desk">My first version was far too weak, so I redesigned the ribs.</p>
+  </div>
+  <figure class="lander-pic">
+    <img src="img/lander_full.webp" width="1300" height="2060" loading="lazy" alt="The full Icarus lander, rendered from the team’s CAD, with my tank brackets in teal">
+    <button class="turn-back" type="button" hidden>Turn it back</button>
+    <figcaption class="desk"><svg aria-hidden="true" viewBox="0 0 38 78"><path d="M4 4L34 74"/><circle cx="4" cy="4" r="4.5"/></svg><span>Bottom cone, one under each tank</span></figcaption>
+  </figure>
+  <div class="lander-load">
+    <div class="bars">
+      <p>First design held about <strong>6.5 g</strong></p>
+      <div class="bar before" aria-hidden="true"></div>
+      <p>The load it has to take: <strong>41.6 g</strong></p>
+      <div class="bar after" aria-hidden="true"></div>
     </div>
-    <canvas id="shatter" aria-hidden="true"></canvas>
-    <div class="hero-meta mono" id="heroMeta">Flywheel pulley assembly<br><b>TSA Nationals 2026 · 3rd · CAD</b><br>Onshape · drag to turn it</div>
-    <div class="bom" id="bomWrap"><div class="bom-h mono">Coming apart</div><ol class="bom-l" id="bom" style="margin:0;padding:0;list-style:none"></ol></div>
-    <div class="cap" id="cap"><span class="mono kick">Modeled in three hours</span><strong>3rd in the nation, CAD.</strong><p>This is the actual assembly I modeled and drew at TSA Nationals 2026, under a three-hour clock. Scroll back up to put it together again.</p></div>
-    <div class="ro mono" id="ro" aria-hidden="true"><span id="roName">Assembled</span><b id="roNum">00 / 09</b><span id="roTr">Axial travel 0 mm</span></div>
-    <div class="hero-ctl">
-      <button class="prog" id="prog" type="button"><span class="pf" id="pf"></span><span class="pl"><span id="pLab">Take it apart ↓</span><span class="pcount" id="pCount"></span></span></button>
-      <a class="btn mag" href="#work"><span class="lab">See the work</span></a>
+    <p>By hand calculation, the <span class="desk">new</span><span class="phone">redesigned</span> ribs hold 41.6 g with safety factors of 1.25 on yield and 1.4 on ultimate. I haven’t tested one yet. A static proof test comes next.</p>
+    <a class="open" href="parsec.html">Open the lander brackets</a>
+  </div>
+</section>
+
+<section class="stand" id="charging-stand" aria-labelledby="h-stand">
+  <div class="stand-text">
+    <h2 id="h-stand">Bedside <br class="desk">charging <br class="desk">stand</h2>
+    <p>It clips to a bed frame and holds a phone, a watch and earbuds. The finished ones are poured epoxy.</p>
+    <ul class="counts">
+      <li><b>34</b> <span>CAD revisions</span></li>
+      <li><b>13</b> <span>prints</span></li>
+      <li><b>1</b> <span>silicone mold</span></li>
+    </ul>
+    <div class="stand-d13">
+      <img class="desk" src="img/stand_d13-504.webp" width="504" height="672" loading="lazy" alt="Design 13, a white print on a wooden desk">
+      <div>
+        <p class="desk">Design 13. I reworked the phone holder so it would pull out of a mold.</p>
+        <a class="open" href="stand.html">Open the charging stand</a>
+      </div>
+    </div>
+  </div>
+  <img class="stand-photo" src="img/stand_use.webp" width="1536" height="1520" loading="lazy" alt="Three finished epoxy stands on a wooden table, holding a phone, earbuds and a watch">
+</section>
+
+<section class="puzzle" id="puzzle-box" aria-labelledby="h-puzzle">
+  <div class="puzzle-head">
+    <h2 id="h-puzzle">Reactor puzzle box</h2>
+    <p>An escape room box I built with a partner for TSA Nationals 2025–26. It placed 3rd in Manufacturing Prototype.</p>
+  </div>
+  <div class="puzzle-note">
+    <p>The LEDs sit behind a thin printed panel, so the display is hidden until it lights.</p>
+    <a class="open" href="puzzle.html">Open the puzzle box</a>
+  </div>
+  <div class="scene">
+    <img src="img/lit.webp" width="2448" height="1100" loading="lazy" alt="The reactor puzzle box from the back, with red LED letters reading CORE R, and from the front">
+  </div>
+  <p class="cap-back desk"><strong>Back.</strong> Four 8×8 LED matrices</p>
+  <p class="cap-front desk"><strong>Front.</strong> OLED screen, 16-button keypad, two knobs and a drawer</p>
+</section>
+
+<section class="apart" aria-labelledby="h-apart">
+  <div class="apart-head">
+    <h2 id="h-apart">Drag to take it apart</h2>
+    <p class="desk">This is the CAD we built the box from. The side panels are laser-cut MDF and the rest is 3D printed. M6 screws into heat-set inserts hold it together.<span class="turn-hint"> Drag the box to turn it.</span></p>
+    <p class="phone">This is the CAD we built the box from. Laser-cut MDF sides, 3D printed everything else, held by M6 screws.<span class="turn-hint"> Drag the box to turn it.</span></p>
+  </div>
+  <label class="slider"><span><span>Together</span><span>Apart</span></span><input type="range" id="apart" aria-label="Take the box apart" min="0" max="24" step="1" value="24"></label>
+  <div class="stage" id="stage">
+    <img src="img/pzf24.webp" width="1440" height="1080" loading="lazy" alt="CAD model of the puzzle box, pulled apart into its panels, keypad, drawer and electronics housings">
+    <button class="turn-back" type="button" hidden>Turn it back</button>
+    <div class="labels desk">
+      <span style="--x:4;--y:340;--w:140">LED matrix housing</span>
+      <span style="--x:732;--y:30;--w:170">Back and roof</span>
+      <span style="--x:4;--y:876;--w:230">Left panel, puzzle two</span>
+      <span style="--x:1186;--y:232;--w:124">Right panel, puzzle three</span>
+      <span style="--x:1220;--y:780;--w:90">Drawer</span>
+      <span style="--x:825;--y:940;--w:240">Floor and battery holder</span>
+      <span class="keys" style="--x:712;--y:146;--w:146">16 keys on their own switches</span>
+      <svg aria-hidden="true" viewBox="0 0 110 104"><path d="M106 100L4 4"/><circle cx="106" cy="100" r="4.5"/></svg>
     </div>
   </div>
 </section>
 
-<section class="stats" aria-label="Highlights"><div class="wrap">
-  <div><b>3</b><span>TSA national placements</span></div>
-  <div><b>27</b><span>laser-cut parts designed for PARSEC</span></div>
-  <div><b>41.6<small>g</small></b><span>design load the lander brackets pass</span></div>
-  <div><b>34</b><span>CAD revisions on one product</span></div>
-  <div><b>2025</b><span>Certified Onshape Associate</span></div>
-</div></section>
-
-<section class="band" id="work"><div class="wrap">
-  <div class="head">
-    <div data-reveal><div class="kick mono">Project index</div><h2 style="margin-top:16px">Six builds,<br>start to finish</h2><p class="lede">Each one opens into its full sheet: photos, drawings, the problems I hit and how I fixed them.</p></div>
-    <div class="ctrls" data-reveal style="--i:1">
-      <div class="pills" id="pills" role="group" aria-label="Filter projects"><span class="glide" aria-hidden="true"></span></div>
-      <div class="srch" id="srch"><button type="button" id="srchB" aria-label="Search projects" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="srchI" type="search" placeholder="Try aluminum, Arduino, weld" aria-label="Search projects by tool, material or method" tabindex="-1"></div>
-    </div>
+<section class="others" id="more-projects" aria-label="Other projects and about">
+  <a class="proj chassis" href="electrathon.html">
+    <img src="img/chassis-1200.webp" width="1200" height="734" loading="lazy" alt="The bare welded chassis on the shop floor">
+    <span><b>Electrathon chassis</b><small>I led the structural team.<span class="desk"> We ran FEA on a new frame, revised it, and then welded it.</span></small></span>
+  </a>
+  <a class="proj grip" href="grip.html">
+    <img src="img/grip_c.webp" width="415" height="500" loading="lazy" alt="CAD model of the workbench grip">
+    <span><b>Workbench grip</b><small>7th in CAD, TSA Nationals 2025.</small></span>
+  </a>
+  <div class="about" id="about">
+    <h2>About</h2>
+    <p>I’m a first-year at Caltech from the Atlanta area. I design structural hardware for PARSEC Rocketry. Before that I led the structural team on my high school’s Electrathon car.</p>
+    <p class="desk">I’m a Certified Onshape Associate and use SolidWorks on the team.</p>
   </div>
-  <div class="works" id="works"><p class="none" id="none"></p></div>
-</div></section>
+</section>
 
-<section class="band" id="skills"><div class="wrap">
-  <div class="head"><div data-reveal><div class="kick mono">Toolbox</div><h2 style="margin-top:16px">Tools I've used on real parts</h2><p class="lede">Everything listed here shows up in at least one project on this page.</p></div></div>
-  <div class="sk">
-    <div data-reveal><h3>CAD &amp; drawings</h3><ul><li><b>Onshape</b>, Certified Associate</li><li><b>SolidWorks</b>, team CAD for PARSEC</li><li>Assemblies, exploded views, drawing sheets</li><li>Timed modeling under competition rules</li></ul></div>
-    <div data-reveal style="--i:1"><h3>Analysis</h3><ul><li>Load cases from a NASA mass acceleration curve</li><li>Flight safety factors (1.25 yield, 1.4 ultimate)</li><li>FEA-driven chassis iteration</li><li>Steering geometry and Ackermann</li></ul></div>
-    <div data-reveal style="--i:2"><h3>Fabrication</h3><ul><li>Sheet-metal flat patterns, DXF and STEP for laser cutting</li><li>Press-brake bends, rolled and riveted seams</li><li>Frame welding</li><li>3D printing, laser-cut MDF, heat-set inserts</li><li>Silicone molds and multi-color epoxy casting</li></ul></div>
-    <div data-reveal style="--i:3"><h3>Electronics</h3><ul><li>Arduino Mega control systems</li><li>I2C buses for LCD and OLED displays</li><li>Custom 4×4 button matrix keypad</li><li>Daisy-chained LED matrices, servos</li></ul></div>
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <span class="shaft" aria-hidden="true"></span>
+  <img class="contact-pulley" src="img/a_all.webp" width="1900" height="1593" loading="lazy" alt="The pulley, whole again">
+  <button class="turn-back" type="button" hidden>Turn it back</button>
+  <div class="contact-text">
+    <h2 id="h-contact">Email me</h2>
+    <a class="mail" href="mailto:aalexand@caltech.edu">aalexand@caltech.edu</a>
+    <p>I’m looking for a summer 2027 internship in aerospace or hardware.</p>
+    <div class="beside"><a class="li" href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399">LinkedIn</a> <span class="turn-hint">Drag the pulley to turn it.</span></div>
   </div>
-</div></section>
+</section>
 
-<section class="band" id="about" style="padding-top:clamp(20px,4vw,60px)"><div class="wrap ab">
-  <div data-reveal>
-    <h2 style="margin:0 0 26px">About</h2>
-    <p>I'm a first-year at Caltech planning to study mechanical engineering, originally from the Atlanta area. I learn best by building: model it, break it on paper, fix it, then cut, print, weld or pour the real thing.</p>
-    <p>On campus I design structural hardware for PARSEC Rocketry's Icarus lander. Before Caltech I led the structural team on my high school's Electrathon car, competed at TSA Nationals in CAD and manufacturing, and started two small businesses: DNA1575, an SAT tutoring company I co-founded, and a freelance web design studio for local businesses.</p>
-  </div>
-  <div data-reveal style="--i:1"><div class="kick mono" style="margin-bottom:14px">Timeline</div><ol class="tl">
-    <li><span class="y mono">2026</span><div><b>Caltech, Class of 2030</b><small>Mechanical engineering (planned) · PARSEC Rocketry</small></div></li>
-    <li><span class="y mono">2026</span><div><b>TSA Nationals, 3rd place in CAD</b><small>Rail-mounted flywheel pulley, modeled in 3 hours</small></div></li>
-    <li><span class="y mono">2025–26</span><div><b>TSA Nationals, 3rd place in Manufacturing Prototype</b><small>Nuclear reactor puzzle box</small></div></li>
-    <li><span class="y mono">2025</span><div><b>TSA Nationals, 7th place in CAD</b><small>Workbench grip</small></div></li>
-    <li><span class="y mono">2025</span><div><b>Certified Onshape Associate</b></div></li>
-    <li><span class="y mono">HS</span><div><b>Structural team lead, Chamblee Electrathon</b><small>High school · AP Capstone</small></div></li>
-  </ol></div>
-</div></section>
 </main>
-
-<section class="band ct" id="contact"><div class="wrap">
-  <div data-reveal><div class="kick mono">Contact</div><h2 style="margin-top:18px">Open for<br>summer 2027.</h2><p>Internships, research and team projects in mechanical design, structures and manufacturing.</p></div>
-  <div class="btns" data-reveal style="--i:1">
-    <a class="btn solid mag" href="https://www.linkedin.com/in/alex-alexandrov-b9b79b399" target="_blank" rel="noopener"><span class="lab">Connect on LinkedIn <span>↗</span></span></a>
-    <button class="btn mag" id="copyEm" type="button"><span class="lab">Copy email <span id="cpS">aalexand@caltech.edu</span></span></button>
-    <a class="btn mag" href="mailto:aalexand@caltech.edu"><span class="lab">Send an email <span>→</span></span></a>
-  </div>
-</div></section>
-<footer class="mono"><span>© 2026 Alex Alexandrov</span><span>The 3D model up top is the real Onshape file</span></footer>
-
-<dialog id="dlg" aria-labelledby="dT" data-lenis-prevent>
-  <div class="dh"><div><div class="kick mono" id="dK"></div><h3 id="dT"></h3></div><button class="x" id="dX" aria-label="Close">×</button></div>
-  <div class="db">
-    <div class="gal"><div class="sc" id="sc" tabindex="0" aria-label="Project photos"></div><div class="gnav"><button id="gp" aria-label="Previous photo">←</button><span class="mono" id="gc" style="color:var(--mute)"></span><button id="gn" aria-label="Next photo">→</button></div></div>
-    <div class="info" id="info"></div>
-  </div>
-  <div class="dx" id="dx" hidden></div>
-</dialog>
-
-<div hidden id="demos">
-  <div class="demo" id="demoLoad">
-    <div>
-      <div class="kick mono">Try the load check</div>
-      <h4>The first rib design held 6.5&nbsp;g. It needed 41.6&nbsp;g.</h4>
-      <p>I checked the brackets against NASA's mass acceleration curve for a helium tank of about 9 kg, loaded. Pick a version, then hold the button to apply the load case.</p>
-      <p class="small">A hand calculation with flight safety factors (1.25 yield, 1.4 ultimate), not a physical test. A static proof test is next.</p>
-    </div>
-    <div>
-      <div class="seg" id="seg" role="group" aria-label="Bracket version"><span class="glide" aria-hidden="true"></span><button type="button" aria-pressed="true" data-v="1">Version 1 ribs</button><button type="button" aria-pressed="false" data-v="2">Redesigned ribs</button></div>
-      <div class="gauge">
-        <div class="gnum"><b id="gVal">0.0<small>g</small></b><span class="mono" id="gState" style="color:var(--mute)">No load</span></div>
-        <div class="trk" id="trk"><div class="fl" id="gFill"></div>
-          <div class="tk v1" style="left:calc(6.5/62*100%)"><span>v1 yields</span></div>
-          <div class="tk a" style="left:calc(41.6/62*100%)"><span>41.6 g case</span></div>
-          <div class="tk a" style="left:calc(58.24/62*100%)"><span>×1.4 ult.</span></div>
-          <svg class="crack" id="crack" viewBox="0 0 22 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="left:calc(6.5/62*100%)"><path d="M11 1l-4 9 6 5-5 8 5 5-3 7"/></svg>
-        </div>
-      </div>
-      <button class="hold" id="hold" type="button"><span class="hf" id="hf"></span><span class="hl" id="hl">Hold to apply the load</span></button>
-      <p class="verdict" id="verdict" aria-live="polite"></p>
-    </div>
-  </div>
-  <div class="demo" id="demoIter">
-    <div class="iter" id="iter"></div>
-    <div>
-      <div class="kick mono">Prototype history</div>
-      <h4>34 CAD revisions, 13 prints, one mold</h4>
-      <label class="mono" for="itr" style="display:block;color:var(--mute);margin-top:18px">Drag through the prototypes</label>
-      <input type="range" id="itr" min="0" max="6" value="0" step="1">
-      <div class="ticks mono"><span>D1</span><span>D5</span><span>D6</span><span>D12</span><span>D13</span><span>Mold</span><span>Final</span></div>
-      <p class="inote" id="inote" aria-live="polite"></p>
-    </div>
-  </div>
 </div>
-<script src="vendor/lenis.min.js"></script>
-<script src="vendor/three.min.js"></script>
-<script>
-{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HOVER=matchMedia('(hover:hover)').matches;
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),range=(v,a,b)=>clamp((v-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
-const eo=t=>1-(1-t)**3,ss=t=>t*t*(3-2*t);
-const img=n=>n+'.jpg';
-const pad=n=>String(n).padStart(2,'0');
-
-/* ---------- content ---------- */
-const P=[
-{id:'parsec',demo:'demoLoad',try:'Load check inside',t:'COPV Tank Brackets',k:'PARSEC Rocketry · Caltech',tags:['CAD','Structures','Fabrication'],badge:'Flight hardware',img:'parsec-mounted',tool:'SolidWorks',
- s:'Mounting brackets for the three helium COPV tanks on Icarus, a self-landing rocket lander.',
- spec:[['27','laser-cut parts'],['0.040 in','5052-H32 aluminum'],['41.6 g','design load'],['1.25 / 1.4','yield / ultimate FoS']],
- sec:[['The design',['Bottom cone cradles each tank and bolts under the frame ring with four M5 bolts through existing holes','Top saddle holds the upper end with a stainless hose clamp over a silicone liner','Tanks centered on the hex sides and lowered 111.3 mm, patterned 3× around the lander']],
- ['Load check',['Checked against NASA\'s mass acceleration curve: 41.6 g on a ~9 kg loaded tank','The first version held only ~6.5 g, so I redesigned the ribs','New ribs pass with flight safety factors; next step is a static proof test']],
- ['Built to be made',['Every part unrolled into DXF and STEP flat patterns for SendCutSend','Cone is laser cut, hand-rolled and riveted at a lap seam; ribs and lip are press-brake formed','Flats package includes a bend table, hole callouts and hardware list']]],
- g:[['parsec-mounted','Brackets mounted on the lander frame'],['parsec-lander','Full lander with the three COPVs'],['parsec-bracket','Bottom cone bracket with ribs'],['parsec-flat','CBB-1 cone flat pattern for laser cutting']]},
-{id:'puzzle',t:'Reactor Puzzle Box',k:'TSA Nationals 2025–26 · Manufacturing Prototype',tags:['Electronics','Fabrication'],badge:'3rd place',img:'puzzle-front',tool:'Arduino Mega',
- s:'A nuclear-reactor-themed escape room box: three puzzles and a code unlock a servo-driven drawer.',
- spec:[['3','randomized puzzles'],['16','button custom keypad'],['4 × 8×8','LED matrix display'],['M6','screws into heat-set inserts']],
- sec:[['The puzzles',['Puzzle 1: two potentiometer knobs with instructions on the main OLED','Puzzle 2: four switches each toggle two random LEDs; turn all four on','Puzzle 3: a three-level memory game with a new sequence every start; one mistake restarts it']],
- ['Inside',['Everything runs on an Arduino Mega; LCDs and OLEDs use I2C backpacks on separate buses to save pins','Standard keypads didn\'t fit and felt mushy, so we built one from 16 real buttons on four row and four column rails','A thin 3D-printed skin hides the rear LED matrix until it lights up']]],
- links:[['Full TSA project portfolio','https://drive.google.com/file/d/1WoBXrLlfy5RJhbhYHizdCkVAsVTnCfg_/view?usp=sharing'],['Watch the demo video','https://docs.google.com/file/d/1gKvKoOeVQXc4OWMoQpon92vsBHNwE9fi/preview']],
- g:[['puzzle-front','Front: drawer, knobs, OLED and keypad'],['puzzle-left','Puzzle 2, left side'],['puzzle-right','Puzzle 3, right side'],['puzzle-matrix','Rear LED dot matrix'],['puzzle-wiring','Internals during assembly'],['puzzle-keypad','The custom keypad board']]},
-{id:'electrathon',t:'Electrathon Chassis & Steering',k:'Chamblee Electrathon · Structural lead',tags:['CAD','Structures','Fabrication'],badge:'Team lead',img:'ev-frame2',tool:'Onshape + FEA',
- s:'Testing and refining our race car chassis, then using FEA data to design the next one, and fixing a steering geometry problem.',
- spec:[['140°','bent lever arms'],['FEA','driven redesign'],['Welded','frame by hand'],['Ackermann','added to steering']],
- sec:[['Chassis',['Ran FEA simulations on a new chassis concept, using test data from the current car','Revised the design from the results and welded the frame']],
- ['Steering fix',['Our lever arms hit a frame crossmember, limiting max turn angle','Bending the arms at 140° increased steering angle and added Ackermann from their movement path','Sharp response at full lock and straight ahead, with a soft middle range for predictable turns on our tracks']]],
- g:[['ev-frame2','Frame in the shop'],['ev-frame1','Welded frame'],['ev-fea','FEA on the new chassis idea'],['ev-new','New chassis concept'],['ev-current','Current chassis'],['ev-steer-sheet','Annotated steering adjustment sheet'],['ev-steer-angle','Steering angle model']]},
-{id:'flywheel',t:'Rail-Mounted Flywheel Pulley',k:'TSA Nationals 2026 · CAD',tags:['CAD'],badge:'3rd place',img:'cad-exploded',tool:'Onshape',
- s:'A fully functional rail-mounted flywheel pulley with a rotating shaft base, modeled and drawn in a three-hour window. It\'s the model at the top of this page.',
- spec:[['3 hr','models + drawings'],['8','parts'],['6','spoke pulley wheel'],['O-ring','anti-wobble groove']],
- sec:[['Assembly',['Rail slider, spindle support shaft, inner spindle, outer shaft, flywheel, pulley, set screw and locking tab','Pulley mounts to the outer shaft on a square section, held with a set screw']],
- ['Details',['Pulley is a revolve with a recessed lip to reduce slip-off','Rail slider offsets its attachment point for weight distribution','Lip and O-ring groove at the support shaft reduce wobble']]],
- g:[['cad-exploded','Exploded view'],['cad-fourview','Four-view assembly drawing'],['cad-pulley','Pulley wheel drawing'],['cad-rail','Rail slider drawing']]},
-{id:'grip',t:'Workbench Grip',k:'TSA Nationals 2025 · CAD',tags:['CAD'],badge:'7th place',img:'grip-assy',tool:'Onshape',
- s:'A heavy-duty workbench clamp with a stop pin and knurled grip, built to take hammer impacts.',
- spec:[['M24 × 1.5','threads'],['12 TPI','diamond knurl knob'],['40 TPI','knurled pin'],['0.4 in','reinforcing rib']],
- sec:[['Parts',['Base plate mounts with four recessed bolts, plus holes for a lock pin','Clamp arm reinforced with an angled 0.4 in rib that clears the knob','Clamp bolt: fine threads for precise adjustment, reinforced head against torsion, swivel tip that seats on any object','Ball knob with removable end caps: long enough for leverage, short enough to store']]],
- g:[['grip-assy','Full assembly sheet'],['grip-base','Base plate'],['grip-arm','Clamp arm'],['grip-knob','Ball knob'],['grip-pin','Removable pin'],['grip-bolt','Clamp arm bolt'],['grip-bolt2','Clamp bolt with swivel tip']]},
-{id:'stand',demo:'demoIter',try:'Prototype slider inside',t:'Bedside Charging Stand',k:'Product design · Cast epoxy',tags:['CAD','Fabrication'],badge:'Product',img:'stand-final1',tool:'Onshape',
- s:'A clip-on stand for iPhone, Apple Watch and AirPods, taken from a first PLA print to a reusable silicone mold and poured epoxy.',
- spec:[['34','CAD revisions'],['13','printed prototypes'],['1.2 in','mold wall offset'],['≤3','colors per pour']],
- sec:[['Design',['Holds any generation of AirPods, Apple Watch and iPhone; fits all Apple Watch chargers','Stores up to two cables and clips onto most bed frames']],
- ['Iteration',['Design 6 added the AirPods slot and cable slots but was weak along its layer lines','Design 12 worked but was hard to pull from a mold, so Design 13 reworked the phone area']],
- ['Production',['3D-printed mold box with a 1.2 in offset makes a durable, stretchy silicone mold','Two or more colors poured in waterfall patterns: black, green, blue, purple, brown or red with white, all white, or custom']]],
- g:[['stand-final1','Finished stands'],['stand-final3','In use'],['stand-render','Final Onshape model'],['stand-pour','Epoxy pour']]}
-];
-const TAGS=['All','CAD','Structures','Fabrication','Electronics'];
-
-/* ---------- scroll engine: one loop ---------- */
-const subs=new Set();
-let lenis=null;
-if(!RM&&window.Lenis)lenis=new Lenis({lerp:.09,smoothWheel:true,wheelMultiplier:.9});
-let lastY=scrollY,vel=0;
-const loop=t=>{lenis&&lenis.raf(t);const y=scrollY;const v=lenis?lenis.velocity:(y-lastY);lastY=y;vel+=(v-vel)*.2;subs.forEach(f=>f(t));requestAnimationFrame(loop)};
-requestAnimationFrame(loop);
-const onFrame=f=>subs.add(f);
-const pinP=el=>{const r=el.getBoundingClientRect(),vh=innerHeight;return{p:clamp(-r.top/Math.max(1,r.height-vh)),r,vh}};
-const goTo=(target,opts={})=>{if(lenis)lenis.scrollTo(target,{duration:1.4,offset:-70,...opts});else{const y=typeof target=='number'?target:target.getBoundingClientRect().top+scrollY-70;scrollTo({top:y})}};
-
-/* in-page links glide */
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(P.some(p=>'#'+p.id==h))return;const el=h=='#top'?document.body:document.querySelector(h);if(!el)return;e.preventDefault();closeMenu();goTo(h=='#top'?0:el,h=='#top'?{offset:0}:{});});
-
-/* nav solid after the top */
-const nav=$('#nav');onFrame(()=>nav.classList.toggle('solid',scrollY>40));
-
-/* ---------- theme: toggle squash ---------- */
-const sw=$('#theme'),tIco=$('#tIco'),root=document.documentElement;
-const SUN='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',MOON='<path d="M20 14.5A8 8 0 1 1 9.5 4a6.3 6.3 0 0 0 10.5 10.5z"/>';
-const syncSw=()=>{const d=root.dataset.mode=='dark';sw.setAttribute('aria-checked',d);tIco.innerHTML=d?MOON:SUN};syncSw();
-sw.addEventListener('click',()=>{root.dataset.mode=root.dataset.mode=='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.mode)}catch(e){}root.dataset.pinned='1';syncSw();
-  if(!RM)sw.querySelector('i').animate([{transform:'scale(1,1)'},{transform:'scale(1.5,.7)',offset:.3},{transform:'scale(.88,1.12)',offset:.62},{transform:'scale(1.04,.97)',offset:.82},{transform:'scale(1,1)'}],{duration:520,easing:'ease-out'});
-  themeListeners.forEach(f=>f())});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(root.dataset.pinned)return;let s=null;try{s=localStorage.getItem('theme')}catch(_){}if(s)return;root.dataset.mode=e.matches?'dark':'light';syncSw();themeListeners.forEach(f=>f())});
-const themeListeners=[];
-/* a host page may set data-theme on the root; follow it unless the visitor picked a mode */
-new MutationObserver(()=>{const t=root.dataset.theme;if(root.dataset.pinned||(t!='dark'&&t!='light'))return;if(root.dataset.mode!=t){root.dataset.mode=t;syncSw();themeListeners.forEach(f=>f())}}).observe(root,{attributes:true,attributeFilter:['data-theme']});
-
-/* ---------- origin-aware menu ---------- */
-const menu=$('#menu'),menuB=$('#menuB');
-function closeMenu(){if(!menu.classList.contains('open'))return;menu.classList.remove('open');menuB.setAttribute('aria-expanded','false')}
-menuB.addEventListener('click',()=>{const open=!menu.classList.contains('open');
-  if(open){const b=menuB.getBoundingClientRect(),m=menu.getBoundingClientRect();menu.style.transformOrigin=`${b.left+b.width/2-m.left}px ${b.top+b.height/2-m.top}px`}
-  menu.classList.toggle('open',open);menuB.setAttribute('aria-expanded',open)});
-document.addEventListener('click',e=>{if(!e.target.closest('#menu,#menuB'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key=='Escape')closeMenu()});
-
-/* ---------- magnetic buttons ---------- */
-if(HOVER&&!RM)$$('.mag').forEach(b=>{const lab=b.querySelector('.lab');
-  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);b.classList.add('pull');b.style.transform=`translate(${dx*.18}px,${dy*.3}px)`;if(lab)lab.style.transform=`translate(${dx*.08}px,${dy*.12}px)`});
-  b.addEventListener('pointerleave',()=>{b.classList.remove('pull');b.style.transform='';if(lab)lab.style.transform=''})});
-
-/* ---------- tap pill glide (shared) ---------- */
-function glideTo(group,btn,squash){const g=group.querySelector('.glide');
-  g.style.width=btn.offsetWidth+'px';g.style.transform=`translateX(${btn.offsetLeft}px)`;
-  if(squash&&!RM)g.animate([{scale:'1 1'},{scale:'1.08 .8',offset:.4},{scale:'.98 1.04',offset:.75},{scale:'1 1'}],{duration:440,easing:'ease-out'})}
-
-/* ---------- work index ---------- */
-const works=$('#works'),none=$('#none');
-works.insertAdjacentHTML('afterbegin',P.map((p,i)=>`<a class="work" href="#${p.id}" data-id="${p.id}" data-tags="${p.tags.join(',')}"><div class="plate"><span class="sk-bar"></span><img src="${img(p.img)}" alt="" loading="lazy"></div><div class="wmeta mono"><span class="no">${pad(i+1)}</span><span>${esc(p.k)}</span><span class="bd">${esc(p.badge)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="tg mono">${esc(p.tags.join(' · '))} — ${esc(p.tool)}${p.try?` · <span style="color:var(--acc)">${esc(p.try)}</span>`:''}</div></a>`).join(''));
-const cards=$$('.work');
-const hay=p=>[p.t,p.k,p.s,p.tool,p.badge,...p.tags,...p.spec.flat(),...p.sec.flatMap(([h,l])=>[h,...l]),...p.g.map(x=>x[1])].join(' ').toLowerCase();
-const HAY=Object.fromEntries(P.map(p=>[p.id,hay(p)]));
-/* skeleton handoff on images */
-const handoff=wrap=>{const im=wrap.querySelector('img');const done=()=>wrap.classList.add('got');if(im.complete&&im.naturalWidth)done();else{im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true})}};
-$$('.plate').forEach(handoff);
-const pills=$('#pills');
-pills.insertAdjacentHTML('beforeend',TAGS.map((t,i)=>`<button type="button" aria-pressed="${i==0}">${t}</button>`).join(''));
-let tag='All',q='';
-function applyFilter(){let k=0;const words=q.toLowerCase().split(/\s+/).filter(Boolean);
-  cards.forEach(c=>{const ok=(tag=='All'||c.dataset.tags.split(',').includes(tag))&&words.every(w=>HAY[c.dataset.id].includes(w));c.classList.toggle('hide',!ok);c.classList.toggle('low',ok&&k%2==1);if(ok)k++});
-  none.style.display=k?'none':'block';none.textContent=k?'':`Nothing matches “${q}”${tag!='All'?' in '+tag:''}. Try a material or a tool, like “aluminum” or “SolidWorks”.`}
-pills.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pills.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));tag=b.textContent;glideTo(pills,b,true);applyFilter()});
-const placePills=()=>{glideTo(pills,pills.querySelector('[aria-pressed=true]'));glideTo(seg,seg.querySelector('[aria-pressed=true]'))};
-/* search expand */
-const srch=$('#srch'),srchB=$('#srchB'),srchI=$('#srchI');
-const openS=o=>{srch.classList.toggle('open',o);srchB.setAttribute('aria-expanded',o);srchI.tabIndex=o?0:-1;if(o)srchI.focus({preventScroll:true})};
-srchB.addEventListener('click',()=>{if(srch.classList.contains('open')&&!srchI.value)openS(false);else openS(true)});
-srchI.addEventListener('input',()=>{q=srchI.value.trim();applyFilter()});
-srchI.addEventListener('keydown',e=>{if(e.key=='Escape'){srchI.value='';q='';applyFilter();openS(false);srchB.focus()}});
-srchI.addEventListener('blur',()=>{if(!srchI.value)setTimeout(()=>{if(document.activeElement!==srchI)openS(false)},120)});
-applyFilter();
-/* velocity tilt */
-let tiltOn=!RM;
-onFrame(()=>{if(!tiltOn)return;const wr=works.getBoundingClientRect();if(wr.bottom<0||wr.top>innerHeight)return;
-  const v=clamp(vel,-60,60);cards.forEach((c,i)=>{if(c.classList.contains('hide'))return;const lag=c.classList.contains('low')?1.35:1;
-    c.style.transform=Math.abs(v)<.05?'':`perspective(1100px) rotateX(${(-v*.11*lag).toFixed(2)}deg) translate3d(0,${(v*.35*lag).toFixed(1)}px,0)`})});
-
-/* ---------- project sheet: opens from the card it came from ---------- */
-const dlg=$('#dlg'),sc=$('#sc'),gc=$('#gc');
-let gi=0,gn=0,origin=null;
-const demos=$('#demos'),dx=$('#dx');
-function openP(id,from){const p=P.find(x=>x.id==id);if(!p)return;
-  demos.append(...dx.children);dx.hidden=!p.demo;
-  if(p.demo){dx.append($('#'+p.demo));if(p.demo=='demoLoad')setVer(1);else{itr.value=0;setI()}}
-  $('#dK').textContent=p.k;$('#dT').textContent=p.t;
-  sc.innerHTML=p.g.map(([f,c])=>`<figure><div class="ph"><span class="sk-bar"></span><img src="${img(f)}" alt="${esc(c)}"></div><figcaption>${esc(c)}</figcaption></figure>`).join('');
-  sc.querySelectorAll('.ph').forEach(handoff);
-  gn=p.g.length;gi=0;gc.textContent=`01 / ${pad(gn)}`;
-  $('#info').innerHTML=`<p>${esc(p.s)}</p><div class="spec">${p.spec.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`+p.sec.map(([h,l])=>`<h4>${esc(h)}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+(p.links?`<div class="lnks">${p.links.map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${esc(a)} ↗</a>`).join('')}</div>`:'');
-  const wasOpen=dlg.open;if(!wasOpen){dlg.showModal();lenis&&lenis.stop()}
-  dlg.scrollTop=0;sc.scrollLeft=0;if(p.demo=='demoLoad')requestAnimationFrame(()=>glideTo(seg,seg.querySelector('[aria-pressed=true]')));
-  origin=from||cards.find(c=>c.dataset.id==id);
-  if(!wasOpen&&!RM){const d=dlg.getBoundingClientRect();let ox=d.width/2,oy=d.height/2;
-    if(origin){const r=origin.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){ox=r.left+r.width/2-d.left;oy=r.top+r.height/2-d.top}}
-    dlg.style.transformOrigin=`${ox}px ${oy}px`;dlg.animate([{transform:'scale(.35)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'})}}
-let closing=false;
-function closeP(){if(!dlg.open||closing)return;if(RM){dlg.close();return}closing=true;
-  const a=dlg.animate([{transform:'none',opacity:1},{transform:'scale(.4)',opacity:0}],{duration:300,easing:'cubic-bezier(.65,0,.35,1)'});a.onfinish=()=>{closing=false;dlg.close()}}
-dlg.addEventListener('close',()=>{lenis&&lenis.start();if(P.some(p=>'#'+p.id==location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
-dlg.addEventListener('cancel',e=>{e.preventDefault();closeP()});
-$('#dX').onclick=closeP;
-dlg.addEventListener('click',e=>{if(e.target==dlg)closeP()});
-works.addEventListener('click',e=>{const c=e.target.closest('.work');if(!c)return;e.preventDefault();openP(c.dataset.id,c);if(location.hash!='#'+c.dataset.id)history.pushState(null,'','#'+c.dataset.id)});
-const go=d=>{gi=clamp(gi+d,0,gn-1);sc.scrollTo({left:gi*sc.clientWidth,behavior:RM?'auto':'smooth'})};
-$('#gp').onclick=()=>go(-1);$('#gn').onclick=()=>go(1);
-sc.addEventListener('scroll',()=>{gi=Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));gc.textContent=`${pad(gi+1)} / ${pad(gn)}`},{passive:true});
-dlg.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){go(1);e.preventDefault()}if(e.key=='ArrowLeft'){go(-1);e.preventDefault()}});
-const route=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id==h))openP(h);else if(dlg.open)closeP()};
-addEventListener('hashchange',route);addEventListener('popstate',route);
-
-/* ---------- reveals ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-$$('[data-reveal]').forEach(el=>io.observe(el));
-setTimeout(()=>$$('[data-reveal]').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('is-in')}),2000);
-
-/* ---------- bracket: hold to apply the load ---------- */
-const seg=$('#seg'),hold=$('#hold'),hf=$('#hf'),hl=$('#hl'),gVal=$('#gVal'),gState=$('#gState'),gFill=$('#gFill'),trk=$('#trk'),verdict=$('#verdict');
-const MAXG=62,CASE=41.6,YLD=CASE*1.25,ULT=CASE*1.4,V1=6.5,RATE=21;
-let ver=1,g=0,held=false,state='idle',lastT=0;
-const LAB={idle:'Hold to apply the load',run:'Keep holding',fail:'Failed · hold to try again',pass:'Passed · hold to run again'};
-function setVer(v){ver=v;seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));glideTo(seg,seg.querySelector(`[data-v="${v}"]`),true);reset()}
-function reset(){g=0;state='idle';trk.classList.remove('fail','pass');verdict.textContent='';draw()}
-function draw(){gVal.innerHTML=`${g.toFixed(1)}<small>g</small>`;gFill.style.width=(g/MAXG*100)+'%';hf.style.transform=`scaleX(${clamp(g/ULT)})`;hl.textContent=LAB[state];
-  gState.textContent=state=='fail'?'Yielded':state=='pass'?'Held':g>0?(g>=YLD?'Past ×1.25 yield':g>=CASE?'Past the load case':'Loading'):'No load'}
-seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.v!=ver)setVer(+b.dataset.v)});
-const press=()=>{if(held)return;held=true;if(state=='fail'||state=='pass')reset();state='run';lastT=performance.now();draw()};
-const release=()=>{if(!held)return;held=false;if(state=='run'){state='idle'}draw()};
-hold.addEventListener('pointerdown',e=>{e.preventDefault();hold.setPointerCapture?.(e.pointerId);press()});
-['pointerup','pointercancel','lostpointercapture'].forEach(t=>hold.addEventListener(t,release));
-hold.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();press()}});
-hold.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')release()});
-hold.addEventListener('contextmenu',e=>e.preventDefault());
-onFrame(t=>{const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
-  if(state=='run'&&held){g+=dt*RATE*(RM?3:1);
-    if(ver==1&&g>=V1){g=V1;state='fail';trk.classList.add('fail','known');verdict.textContent='Version 1 yields at about 6.5 g, roughly a sixth of the 41.6 g load case.';if(!RM)hold.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:340})}
-    else if(ver==2&&g>=ULT){g=ULT;state='pass';trk.classList.add('pass');verdict.textContent='The redesigned ribs carry 41.6 g with both flight factors: ×1.25 to yield, ×1.4 to ultimate.'}
-    draw()}
-  else if(state=='idle'&&g>0){g=Math.max(0,g-dt*90);draw()}});
-draw();
-
-/* ---------- prototype slider ---------- */
-const IT=[['stand-p1','Design 1','The first prototype: simple and easy to print, but it didn\'t fit every phone or charger and had sharp edges.'],['stand-p5','Design 5','No universal charging hole for AirPods yet.'],['stand-p6','Design 6','Added an AirPods slot and the first cable-management slots. Printed in 3 parts and melted together; weak along layer lines.'],['stand-p12','Design 12','Fully functional, but the phone charger area and four small pins made it very hard to demold.'],['stand-p13','Design 13','Reworked the phone charger area and left the AirPods and Watch areas untouched. Ready to mold.'],['stand-mold','Silicone mold','A printed mold box with a 1.2 in offset gives a durable mold that stretches off the hardened epoxy.'],['stand-final2','Final product','Poured in two or more colors in waterfall patterns.']];
-const iter=$('#iter');
-iter.innerHTML=IT.map(([f,n],i)=>`<img src="${img(f)}" alt="${esc(n)}" class="${i?'':'on'}" loading="lazy">`).join('')+'<span class="tag mono" id="itag"></span>';
-const itr=$('#itr');
-const setI=()=>{const i=+itr.value;iter.querySelectorAll('img').forEach((m,j)=>m.classList.toggle('on',i==j));$('#itag').textContent=IT[i][1];$('#inote').textContent=IT[i][2];itr.style.setProperty('--pct',(i/6*100)+'%')};
-itr.addEventListener('input',setI);setI();
-
-/* ---------- copy email ---------- */
-$('#copyEm').onclick=async()=>{const s=$('#cpS');try{await navigator.clipboard.writeText('aalexand@caltech.edu');s.textContent='Copied ✓'}catch(e){s.textContent='aalexand@caltech.edu'}setTimeout(()=>s.textContent='aalexand@caltech.edu',2200)};
-
-/* ---------- hero: the assembly comes apart ---------- */
-// Beats, as windows of the stage's scroll progress:
-// 0.00–0.15  the name shatters into particles; the lines around it fade
-// 0.04–0.24  the model slides to centre and turns side-on
-// 0.10–0.20  the parts list arrives
-// 0.16–0.84  nine parts come off, one per slice, in the order you'd take it apart
-// 0.86–0.97  the caption lands
-const BEATS={copy:[0,.14],shatter:[0,.15],turn:[.04,.24],bom:[.1,.2],parts:[.16,.84],cap:[.86,.97]};
-const stage=$('#top'),pin=$('#pin'),cv=$('#gl'),heroCopy=$('#heroCopy'),heroMeta=$('#heroMeta'),bomWrap=$('#bomWrap'),bom=$('#bom'),cap=$('#cap'),mload=$('#mload');
-const prog=$('#prog'),pf=$('#pf'),pLab=$('#pLab'),pCount=$('#pCount'),roName=$('#roName'),roNum=$('#roNum'),roTr=$('#roTr');
-// Part groups from the Onshape export (it named every part "Part 1"); ex = travel in mm.
-const PARTS=[
- {n:'Set screw',ids:[0],ex:[0,0,400],spin:1},
- {n:'Flywheel',ids:[6],ex:[0,0,300],spin:1},
- {n:'Pulley',ids:[4],ex:[0,0,70],spin:1},
- {n:'Outer shaft',ids:[2],ex:[0,0,170],spin:1},
- {n:'Locking tab',ids:[11,9],ex:[0,0,-380]},
- {n:'Inner spindle',ids:[3],ex:[0,0,-230]},
- {n:'Spindle support',ids:[7],ex:[0,0,-40]},
- {n:'Rail lock screw',ids:[1,8,10],ex:[150,-210,0]},
- {n:'Rail slider',ids:[5],ex:[0,-170,0]}
-];
-const NP=PARTS.length;
-bom.innerHTML=PARTS.map((p,i)=>`<li data-i="${i}" style="--i:${i}"><span class="n">${pad(i+1)}</span><span class="nm"><span class="sk-bar" style="--sw:${55+((i*37)%40)}%"></span><span>${esc(p.n)}</span></span><span class="t">${Math.round(Math.hypot(...p.ex))} mm</span></li>`).join('');
-const lis=[...bom.children];
-let hoverPart=-1,active=-1,lastActive='',curP=0;
-bom.addEventListener('pointerover',e=>{const l=e.target.closest('li');hoverPart=l?+l.dataset.i:-1});
-bom.addEventListener('pointerleave',()=>hoverPart=-1);
-// button to progress
-const stageY=f=>stage.offsetTop+(stage.offsetHeight-innerHeight)*f;
-prog.addEventListener('click',()=>{if(curP>.9)goTo(0,{offset:0,duration:2.2});else if(curP<.02)goTo(stageY(.9),{offset:0,duration:RM?0:6,easing:t=>t<.5?2*t*t:1-(-2*t+2)**2/2});else goTo(stageY(.9),{offset:0,duration:2})});
-
-const mob=()=>innerWidth<=860;
-let three=null;
-function start3D(){
-  if(!window.THREE)throw 0;
-  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
-  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(28,1,10,20000);
-  S.add(new THREE.HemisphereLight(0xffffff,0x56605d,.9));
-  const l1=new THREE.DirectionalLight(0xfff6ea,.85);l1.position.set(700,1200,900);S.add(l1);
-  const l2=new THREE.DirectionalLight(0xbfe6e1,.35);l2.position.set(-900,-300,-700);S.add(l2);
-  const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
-  const col=n=>{probe.style.color=`var(${n})`;return new THREE.Color(getComputedStyle(probe).color)};
-  const rootG=new THREE.Group();S.add(rootG);
-  let parts=[],ready=false,spinG=null,C_metal,C_edge,C_acc,shown=-9;
-  const readCols=()=>{C_metal=col('--metal');C_edge=col('--edge');C_acc=col('--acc');shown=-9};
-  readCols();themeListeners.push(readCols);
-  const paint=hi=>{if(hi===shown)return;shown=hi;parts.forEach((p,i)=>p.meshes.forEach(m=>{const on=i==hi;m.material.color.copy(on?C_acc:C_metal);m.material.emissive.copy(on?C_acc:C_metal).multiplyScalar(on?.3:0);m.userData.edge.color.copy(on?C_acc:C_edge);m.userData.edge.opacity=on?.9:.42}))};
-  const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer;
-  fetch('model.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{
-    const byId={};D.parts.forEach(p=>{const qq=new Int16Array(b64(p.p)),pos=new Float32Array(qq.length);for(let i=0;i<qq.length;i++)pos[i]=qq[i]/D.q;
-      const nn=new Int8Array(b64(p.n)),nrm=new Float32Array(nn.length);for(let i=0;i<nn.length;i++)nrm[i]=nn[i]/127;
-      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nrm,3));
-      g.setIndex(new THREE.BufferAttribute(p.i32?new Uint32Array(b64(p.i)):new Uint16Array(b64(p.i)),1));byId[p.id]=new THREE.Mesh(g)});
-    const fw=byId[6];fw.geometry.computeBoundingBox();const bb=fw.geometry.boundingBox,ax=new THREE.Vector3((bb.min.x+bb.max.x)/2,(bb.min.y+bb.max.y)/2,0);
-    spinG=new THREE.Group();spinG.position.copy(ax);rootG.add(spinG);
-    parts=PARTS.map(Pd=>{const grp=new THREE.Group(),meshes=[];
-      Pd.ids.forEach(i=>{const o=byId[i];if(!o)return;
-        o.material=new THREE.MeshStandardMaterial({metalness:.3,roughness:.46,side:THREE.DoubleSide});
-        const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,28),new THREE.LineBasicMaterial({transparent:true,opacity:.42}));o.userData.edge=e.material;o.add(e);
-        if(Pd.spin)o.position.sub(ax);grp.add(o);meshes.push(o)});
-      (Pd.spin?spinG:rootG).add(grp);return{grp,ex:new THREE.Vector3(...Pd.ex),meshes}});
-    ready=true;paint(-1);mload.classList.add('gone');bomWrap.classList.add('ready');
-  }).catch(()=>{pin.classList.add('nogl');mload.remove();bomWrap.classList.add('ready')});
-  // drag to turn
-  let ryD=0,rxD=0,drag=null;
-  cv.addEventListener('pointerdown',e=>{if(e.pointerType=='touch')return;drag={x:e.clientX,y:e.clientY,ry:ryD,rx:rxD};cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',e=>{if(!drag)return;ryD=drag.ry+(e.clientX-drag.x)*.008;rxD=clamp(drag.rx+(e.clientY-drag.y)*.006,-.8,.8)});
-  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
-  // touch: horizontal swipes turn it, vertical ones scroll the page
-  let tx=null;cv.addEventListener('touchstart',e=>{tx={x:e.touches[0].clientX,y:e.touches[0].clientY,ry:ryD,lock:0}},{passive:true});
-  cv.addEventListener('touchmove',e=>{if(!tx)return;const dx=e.touches[0].clientX-tx.x,dy=e.touches[0].clientY-tx.y;if(!tx.lock&&Math.hypot(dx,dy)>8)tx.lock=Math.abs(dx)>Math.abs(dy)?1:2;if(tx.lock==1)ryD=tx.ry+dx*.01},{passive:true});
-  cv.addEventListener('touchend',()=>tx=null);
-  let W=0,H=0;const size=()=>{W=pin.clientWidth;H=pin.clientHeight;R.setSize(W,H,false);C.aspect=W/H};
-  new ResizeObserver(size).observe(pin);size();
-  const tgt=new THREE.Vector3(-30,-10,0);let wheel=0,idle=0;
-  three={render(p,t){if(!ready)return;
-    const turn=ss(range(p,...BEATS.turn));
-    if(!RM&&p<.02&&!drag)idle+=.0018;
-    const m=mob();
-    const ry=.62+idle+turn*(m?.42:.72)+ryD,rx=.3-turn*(m?.02:.12)+rxD;
-    // parts come off one slice at a time
-    const u=range(p,...BEATS.parts)*NP;let exMax=0;
-    parts.forEach((pt,i)=>{const k=eo(clamp(u-i));pt.grp.position.copy(pt.ex).multiplyScalar(k);exMax=Math.max(exMax,k)});
-    if(!RM)wheel+=.006+Math.abs(vel)*.0016;spinG.rotation.z=wheel;
-    const spread=ss(range(p,.16,.84));
-    const d=(m?1650:2050)*(1+spread*(m?.55:.7))*Math.max(1,(m?1.05:1.25)/C.aspect);
-    C.position.set(tgt.x+d*Math.sin(ry)*Math.cos(rx),tgt.y+d*Math.sin(rx),tgt.z+d*Math.cos(ry)*Math.cos(rx));C.lookAt(tgt);
-    // frame: right of the headline at first, then centre (a little right, to clear the list)
-    const ox=m?0:lerp(-.235,-.1,turn)*W,oy=m?lerp(-.15,-.04,turn)*H:lerp(-.03,-.05,turn)*H;
-    C.setViewOffset(W,H,ox,oy,W,H);C.updateProjectionMatrix();
-    paint(hoverPart>=0?hoverPart:active);
-    R.render(S,C)}};
-}
-try{start3D()}catch(e){pin.classList.add('nogl');mload.remove();bomWrap.classList.add('ready')}
-
-
-/* ---------- the name shatters into particles ---------- */
-// The name is drawn once into an offscreen canvas at its exact on-screen position, sampled into
-// small squares, and each square flies off on its own path as the scroll moves. It runs on scroll
-// progress, so scrolling back up puts the name together again.
-const nameEl=$('#name'),heroKick=$('#heroKick'),heroSub=$('#heroSub'),shc=$('#shatter'),sx=shc.getContext('2d');
-let SP=null,spDirty=true,lastS=-1,inkCol='#000';
-const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
-function buildShatter(){
-  const pr=pin.getBoundingClientRect(),W=Math.round(pr.width),H=Math.round(pr.height);if(!W||!H)return;
-  const dpr=Math.min(2,devicePixelRatio||1);shc.width=W*dpr;shc.height=H*dpr;
-  const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d',{willReadFrequently:true});
-  const cs=getComputedStyle(nameEl),fs=parseFloat(cs.fontSize);
-  o.fillStyle='#000';o.font=`${cs.fontWeight} condensed ${fs}px Archivo, 'Arial Narrow', sans-serif`;o.textBaseline='alphabetic';
-  [...nameEl.children].forEach(sp=>{const t=sp.firstChild.textContent,rg=document.createRange();rg.selectNodeContents(sp.firstChild);
-    const tr=rg.getBoundingClientRect(),base=sp.querySelector('.bl').getBoundingClientRect().top;
-    const w=o.measureText(t).width||1;o.setTransform(tr.width/w,0,0,1,tr.left-pr.left,base-pr.top);o.fillText(t,0,0);o.setTransform(1,0,0,1,0,0)});
-  const step=W<700?2:3,data=o.getImageData(0,0,W,H).data;
-  const pts=[];let minX=1e9,maxX=-1e9;
-  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){if(data[(y*W+x)*4+3]>110){pts.push(x,y);if(x<minX)minX=x;if(x>maxX)maxX=x}}
-  const n=pts.length/2,f=new Float32Array(n*7);
-  for(let i=0;i<n;i++){const x=pts[i*2],y=pts[i*2+1],r1=rnd(i,1),r2=rnd(i,2),r3=rnd(i,3);
-    // a small kick sideways and up, then gravity takes over
-    f.set([x,y,(r1-.3)*(W<700?.3:.2)*W,-(50+r2*230),(x-minX)/Math.max(1,maxX-minX)*.5+r3*.12,r1*6.28,step],i*7)}
-  SP={f,n,W,H,dpr,G:H*2.8};spDirty=false;lastS=-1;
-  const pc=document.createElement('i');pc.style.color='var(--ink)';document.body.appendChild(pc);inkCol=getComputedStyle(pc).color;pc.remove();
-}
-function shatter(s){
-  if(s<=0){if(lastS!==0){nameEl.style.opacity='1';sx.clearRect(0,0,shc.width,shc.height);lastS=0}return}
-  if(spDirty||!SP)buildShatter();if(!SP)return;
-  if(Math.abs(s-lastS)<.0004)return;lastS=s;
-  nameEl.style.opacity='0';
-  const {f,n,dpr,G}=SP;sx.setTransform(dpr,0,0,dpr,0,0);sx.clearRect(0,0,SP.W,SP.H);sx.fillStyle=inkCol;
-  if(s>=1)return;
-  for(let i=0;i<n;i++){const j=i*7,t=clamp((s-f[j+4])/.48);if(t>=1)continue;
-    // projectile motion: x = x0 + vx·t, y = y0 + vy·t + ½·g·t²
-    const x=f[j]+f[j+2]*t+Math.sin(f[j+5]+t*5)*4*t,y=f[j+1]+f[j+3]*t+.5*G*t*t;
-    if(y>SP.H+10)continue;
-    const sz=f[j+6]*(1-t*.35)+.6;
-    sx.globalAlpha=1-ss(range(t,.6,1));sx.fillRect(x,y,sz,sz)}
-  sx.globalAlpha=1}
-const reShatter=()=>{spDirty=true;lastS=-1};
-new ResizeObserver(reShatter).observe(pin);document.fonts&&document.fonts.ready.then(reShatter);themeListeners.push(reShatter);
-/* the nav name arrives once the big one has gone */
-const markEl=$('.mark');onFrame(()=>{const r=stage.getBoundingClientRect();markEl.style.opacity=r.bottom<=innerHeight?'1':String(range(curP,.1,.16))});
-
-let lastP=-1;
-onFrame(t=>{const {p,r,vh}=pinP(stage);curP=p;if(r.bottom<0||r.top>vh)return;
-  // copy away
-  const cOut=eo(range(p,...BEATS.copy));
-  heroKick.style.opacity=heroSub.style.opacity=String(1-eo(range(p,0,.06)));
-  heroMeta.style.opacity=String(1-cOut);
-  shatter(range(p,...BEATS.shatter));
-  const bIn=eo(range(p,...BEATS.bom)),cIn=eo(range(p,...BEATS.cap));
-  bomWrap.style.opacity=String(bIn);bomWrap.classList.toggle('live',bIn>.5);
-  cap.style.opacity=String(cIn);cap.style.transform=`translate3d(0,${(1-cIn)*30}px,0)`;
-  const u=range(p,...BEATS.parts)*NP;
-  active=u<=0||u>=NP?-1:Math.floor(u);
-  const done=Math.min(NP,Math.floor(u+.0001));
-  const key=active+'/'+done;
-  if(key!==lastActive){lastActive=key;
-    lis.forEach((l,i)=>{l.classList.toggle('on',i==active);l.classList.toggle('off',i<done&&i!=active)});
-    roName.textContent=active>=0?PARTS[active].n:done>=NP?'All nine parts off':'Assembled';}
-  roNum.textContent=`${pad(active>=0?active+1:done)} / ${pad(NP)}`;
-  const k=active>=0?eo(clamp(u-active)):0;
-  roTr.textContent=active>=0?`Travel ${Math.round(Math.hypot(...PARTS[active].ex)*k)} mm`:'Drag to turn it';
-  // the button becomes the progress bar
-  const run=p>.015;prog.classList.toggle('run',run);
-  pf.style.transform=`scaleX(${range(p,...BEATS.parts).toFixed(4)})`;
-  pLab.textContent=!run?'Take it apart ↓':p>.9?'Put it back together ↑':active>=0?PARTS[active].n:p<BEATS.parts[0]?'Coming apart':'All parts off';
-  pCount.textContent=run?`${pad(active>=0?active+1:done)}/${pad(NP)}`:'';
-  if(three)three.render(p,t);
-});
-
-route();
-addEventListener('load',placePills);addEventListener('resize',placePills);document.fonts&&document.fonts.ready.then(placePills);placePills();
-}
-</script>
 </body>
 </html>

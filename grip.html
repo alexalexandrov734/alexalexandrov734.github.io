@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench grip, Alex Alexandrov</title>
+<meta name="description" content="A heavy-duty workbench clamp with a stop pin and knurled grip, modeled and drawn in Onshape. 7th in CAD at TSA Nationals 2025.">
+<meta name="theme-color" content="#F3F5F2">
+<style>/* fade between pages; it has to be known before site.css arrives */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>
+/* Set the theme before anything paints: the saved choice first, then the visitor's system setting. */
+(function(){
+  var d=document.documentElement,s=null;
+  d.classList.add('js');
+  try{s=localStorage.getItem('theme')}catch(e){}
+  if(s!=='dark'&&s!=='light')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  d.dataset.theme=s;
+  document.querySelector('meta[name=theme-color]').content=s==='dark'?'#0B0D0E':'#F3F5F2';
+})()
+</script>
+<link rel="preload" href="fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the project</a>
+<div class="page pg-grip">
+
+<header class="top">
+  <a href="./#more-projects">Close<span class="desk"> and go back to the shaft</span></a>
+  <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span>Dark<span class="desk"> theme</span></span><i aria-hidden="true"></i></button>
+</header>
+
+<main id="main">
+<section class="gp-hero">
+  <div class="split-text">
+    <h1>Workbench grip</h1>
+    <p>A heavy-duty workbench clamp with a stop pin and a knurled grip, designed to take hammer impacts.</p>
+    <p>7th in CAD at TSA Nationals 2025. Modeled and drawn in Onshape.</p>
+  </div>
+  <img class="gp-main" src="img/grip_c.webp" width="415" height="500" fetchpriority="high" alt="CAD model of the assembled grip: base plate, clamp arm, clamp bolt and ball knob">
+  <img class="ink gp-assy" src="img/grip_assembly.webp" width="765" height="440" loading="lazy" alt="Side views of the assembly, dimensions in inches">
+</section>
+
+<section class="gp-arm">
+  <img src="img/grip_arm.webp" width="490" height="430" loading="lazy" alt="CAD model of the clamp arm with its two threaded and bored ends">
+  <div>
+    <img class="ink" src="img/grip_arm_draw.webp" width="775" height="371" loading="lazy" alt="Top view drawing of the clamp arm, dimensions in inches">
+    <h2>A rib carries the arm</h2>
+    <p>An angled 0.4 inch rib reinforces the clamp arm and still clears the knob.</p>
+  </div>
+</section>
+
+<section class="gp-knob">
+  <div>
+    <h2>Long enough to turn, short enough to store</h2>
+    <p>The ball knob has a 12 TPI diamond knurl and end caps that come off.</p>
+  </div>
+  <img class="ink" src="img/grip_knob.webp" width="920" height="375" loading="lazy" alt="Drawing of the ball knob with its diamond knurl">
+</section>
+
+<section class="gp-rest">
+  <div class="gp-base">
+    <img src="img/grip_base.webp" width="430" height="340" loading="lazy" alt="CAD model of the square base plate with a threaded center hole">
+    <h3>Base plate</h3>
+    <p>Four recessed bolts hold it to the bench. Two more holes take the stop pin.</p>
+  </div>
+  <div class="gp-bolt">
+    <img class="ink" src="img/grip_bolt.webp" width="480" height="480" loading="lazy" alt="Drawing of the clamp arm bolt with a 33 mm hex head">
+    <h3>Arm bolt</h3>
+    <p>M24 × 1.5 threads into the base plate.</p>
+  </div>
+  <div class="gp-shaft">
+    <div><img src="img/grip_shaft_iso.webp" width="120" height="290" loading="lazy" alt="CAD model of the clamp bolt and its swivel tip">
+    <img class="ink" src="img/grip_shaft.webp" width="510" height="360" loading="lazy" alt="Drawing of the clamp bolt, dimensions in inches"></div>
+    <h3>Clamp bolt</h3>
+    <p>Fine threads for precise adjustment, a head reinforced against torsion, and a swivel tip that seats on any object.</p>
+  </div>
+  <div class="gp-pin">
+    <img class="ink" src="img/grip_pin.webp" width="150" height="345" loading="lazy" alt="CAD model of the U-shaped stop pin">
+    <h3>Stop pin</h3>
+    <p>A 40 TPI knurl makes it easy to pull out.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="next" href="flywheel.html">Next: flywheel pulley</a>
+  <a class="desk" href="mailto:aalexand@caltech.edu">Email me about this part</a>
+</footer>
+</div>
+</body>
+</html>

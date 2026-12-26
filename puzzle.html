@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactor puzzle box, Alex Alexandrov</title>
+<meta name="description" content="A nuclear-reactor-themed escape room box: three puzzles and a code unlock a servo-driven drawer. 3rd in Manufacturing Prototype, TSA Nationals 2025–26.">
+<meta name="theme-color" content="#F3F5F2">
+<style>/* fade between pages; it has to be known before site.css arrives */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>
+/* Set the theme before anything paints: the saved choice first, then the visitor's system setting. */
+(function(){
+  var d=document.documentElement,s=null;
+  d.classList.add('js');
+  try{s=localStorage.getItem('theme')}catch(e){}
+  if(s!=='dark'&&s!=='light')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  d.dataset.theme=s;
+  document.querySelector('meta[name=theme-color]').content=s==='dark'?'#0B0D0E':'#F3F5F2';
+})()
+</script>
+<link rel="preload" href="fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the project</a>
+<div class="page pg-puzzle">
+
+<header class="top">
+  <a href="./#puzzle-box">Close<span class="desk"> and go back to the shaft</span></a>
+  <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span>Dark<span class="desk"> theme</span></span><i aria-hidden="true"></i></button>
+</header>
+
+<main id="main">
+<section class="split">
+  <div class="split-text">
+    <h1>Reactor puzzle box</h1>
+    <p>A nuclear-reactor-themed escape room box. Three puzzles and a code unlock a servo-driven drawer.</p>
+    <p>I built it with a partner for TSA Nationals 2025–26, where we placed 3rd in Manufacturing Prototype.</p>
+    <p class="links"><a class="open" href="https://docs.google.com/file/d/1gKvKoOeVQXc4OWMoQpon92vsBHNwE9fi/preview">Watch the demo video</a>
+    <a class="open" href="https://drive.google.com/file/d/1WoBXrLlfy5RJhbhYHizdCkVAsVTnCfg_/view?usp=sharing">Full TSA project portfolio</a></p>
+  </div>
+  <img class="ph" src="img/puzzle_front.webp" width="1400" height="1130" fetchpriority="high" alt="The front of the box: a small OLED screen, a 16-button keypad, two white knobs and a cream drawer">
+</section>
+
+<section class="pz-order">
+  <h2>Three puzzles stand between you and the drawer</h2>
+  <ol>
+    <li><img class="ph" src="img/puzzle_p1.webp" width="860" height="690" loading="lazy" alt="The OLED screen, keypad and two knobs on the front of the box">
+      <h3>Puzzle 1, front</h3><p>Two potentiometer knobs, with instructions on the main OLED.</p></li>
+    <li><img class="ph" src="img/puzzle_left.webp" width="1100" height="888" loading="lazy" alt="The left side of the box, labeled Puzzle Two, with a blue LCD reading Reactor offline, awaiting orders, above four switches">
+      <h3>Puzzle 2, left side</h3><p>Four switches each toggle two random LEDs. Turn all four LEDs on.</p></li>
+    <li><img class="ph" src="img/puzzle_right.webp" width="1100" height="888" loading="lazy" alt="The right side of the box, labeled Puzzle Three, with a blue LCD above three white buttons">
+      <h3>Puzzle 3, right side</h3><p>A three-level memory game with a new sequence every start. One mistake restarts it.</p></li>
+  </ol>
+</section>
+
+<section class="pz-back">
+  <div class="pz-back-text">
+    <h2>The display stays hidden until it lights</h2>
+    <p>Four 8×8 LED matrices sit behind a thin 3D-printed skin on the back of the box.</p>
+  </div>
+  <div class="pz-pair">
+    <img src="img/puzzle_off.webp" width="1100" height="888" loading="lazy" alt="The back of the box with the display off: a plain dark panel">
+    <img src="img/puzzle_on.webp" width="1100" height="888" loading="lazy" alt="The back of the box with the display on: red LED letters glow through the same panel">
+  </div>
+</section>
+
+<section class="pz-keys">
+  <div>
+    <h2>We built our own keypad</h2>
+    <p>Standard keypads didn’t fit and felt mushy. We built one from 16 real buttons on four row rails and four column rails.</p>
+    <p class="quiet">The lines drawn on the photo are the wiring: rows in red, columns in blue.</p>
+  </div>
+  <img class="ph" src="img/puzzle_keypad.webp" width="900" height="973" loading="lazy" alt="The keypad board: 16 push buttons on green perfboard, with the row and column wiring drawn over the photo">
+</section>
+
+<section class="pz-wires">
+  <img class="ph" src="img/puzzle_wiring.webp" width="1200" height="1209" loading="lazy" alt="The electronics during assembly: a circuit board and dozens of colored wires spread across a table">
+  <div>
+    <h2>One Arduino Mega runs everything</h2>
+    <p>The LCDs and OLEDs use I2C backpacks on separate buses, which saves pins.</p>
+    <p>M6 screws into heat-set inserts hold the box together.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="next" href="electrathon.html">Next: Electrathon chassis</a>
+  <a class="desk" href="mailto:aalexand@caltech.edu">Email me about this project</a>
+</footer>
+</div>
+</body>
+</html>

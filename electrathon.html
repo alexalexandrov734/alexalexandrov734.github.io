@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electrathon chassis and steering, Alex Alexandrov</title>
+<meta name="description" content="Structural lead on an Electrathon race car: testing the chassis, running FEA on the next one, welding the frame and fixing the steering.">
+<meta name="theme-color" content="#F3F5F2">
+<style>/* fade between pages; it has to be known before site.css arrives */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>
+/* Set the theme before anything paints: the saved choice first, then the visitor's system setting. */
+(function(){
+  var d=document.documentElement,s=null;
+  d.classList.add('js');
+  try{s=localStorage.getItem('theme')}catch(e){}
+  if(s!=='dark'&&s!=='light')s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  d.dataset.theme=s;
+  document.querySelector('meta[name=theme-color]').content=s==='dark'?'#0B0D0E':'#F3F5F2';
+})()
+</script>
+<link rel="preload" href="fonts/mona-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the project</a>
+<div class="page pg-ev">
+
+<header class="top">
+  <a href="./#more-projects">Close<span class="desk"> and go back to the shaft</span></a>
+  <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span>Dark<span class="desk"> theme</span></span><i aria-hidden="true"></i></button>
+</header>
+
+<main id="main">
+<section class="split">
+  <div class="split-text">
+    <h1>Electrathon chassis and steering</h1>
+    <p>I led the structural team for Chamblee Electrathon. We tested and refined our race car’s chassis, then used FEA data to design the next one.</p>
+    <figure class="ev-now"><img class="ink" src="img/ev_current.webp" width="901" height="480" loading="lazy" alt="CAD model of the current chassis, a long tube frame with a raised roll hoop"><figcaption>The current chassis</figcaption></figure>
+  </div>
+  <img class="ph" src="img/ev_frame.webp" width="1160" height="1547" fetchpriority="high" alt="The welded frame on the shop floor, with the race car behind it">
+</section>
+
+<section class="ev-next">
+  <figure class="ev-fea"><img src="img/ev_fea.webp" width="720" height="545" loading="lazy" alt="FEA result on the new frame, colored by von Mises stress. Most tubes are dark blue, the low end of the scale."></figure>
+  <div class="ev-next-text">
+    <h2>From FEA to a welded frame</h2>
+    <p>We ran FEA on a new chassis concept, using test data from the current car. Then we revised the design from the results and welded the frame.</p>
+    <figure><img class="ink" src="img/ev_new.webp" width="545" height="575" loading="lazy" alt="CAD model of the new chassis concept with front wheels and steering in place"><figcaption>The new chassis concept</figcaption></figure>
+  </div>
+</section>
+
+<section class="ev-steer">
+  <h2>The steering hit the frame</h2>
+  <img class="ink ev-sheet" src="img/ev_sheet.webp" width="1305" height="610" loading="lazy" alt="Top view of the car from my steering adjustment sheet, with the lever arms bent at 140 degrees">
+  <div class="ev-steer-text">
+    <p>The lever arms ran into a frame crossmember, and that limited how far the wheels could turn.</p>
+    <p>Bending the arms at 140° gave us more steering angle. It also added Ackermann, from the path the arms move through.</p>
+    <p>The response is sharp straight ahead and at full lock, and softer in the middle, so turns on our tracks are predictable.</p>
+  </div>
+  <img class="ink ev-angle" src="img/ev_angle.webp" width="1195" height="685" loading="lazy" alt="Close view of the steering model with one front wheel turned and its angle marked">
+</section>
+</main>
+
+<footer class="foot">
+  <a class="next" href="grip.html">Next: workbench grip</a>
+  <a class="desk" href="mailto:aalexand@caltech.edu">Email me about this project</a>
+</footer>
+</div>
+</body>
+</html>
